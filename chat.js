@@ -77,24 +77,24 @@
 
   const css = `
   #sd-chat-btn{position:fixed;bottom:24px;right:24px;width:60px;height:60px;border-radius:50%;
-    background:linear-gradient(135deg,#00d4ff,#8b5cf6);border:none;cursor:pointer;z-index:9999;
+    background:linear-gradient(135deg,#0E9F6E,#E85D3F);border:none;cursor:pointer;z-index:9999;
     box-shadow:0 8px 30px rgba(0,212,255,.4);font-size:28px;display:flex;align-items:center;justify-content:center;
     transition:transform .2s}
   #sd-chat-btn:hover{transform:scale(1.1)}
   #sd-chat-win{position:fixed;bottom:100px;right:24px;width:350px;max-width:calc(100vw - 48px);height:460px;
-    background:#12121f;border:1px solid #23233a;border-radius:18px;z-index:9999;display:none;
+    background:#F5F3EE;border:1px solid rgba(20,23,31,.15);border-radius:18px;z-index:9999;display:none;
     flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
   #sd-chat-win.open{display:flex}
-  #sd-chat-head{background:linear-gradient(90deg,#00d4ff,#8b5cf6);padding:14px 18px;color:#080810;font-weight:800}
+  #sd-chat-head{background:linear-gradient(90deg,#0E9F6E,#E85D3F);padding:14px 18px;color:#FFFFFF;font-weight:800}
   #sd-chat-head small{display:block;font-weight:600;opacity:.75}
   #sd-chat-msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
   .sd-msg{max-width:88%;padding:10px 14px;border-radius:14px;font-size:14px;line-height:1.55}
-  .sd-bot{background:#1e1e30;color:#e5e5f5;align-self:flex-start;border-bottom-left-radius:4px}
-  .sd-user{background:#00d4ff;color:#080810;align-self:flex-end;border-bottom-right-radius:4px;font-weight:600}
-  #sd-chat-in{display:flex;border-top:1px solid #23233a;padding:12px;gap:8px}
-  #sd-chat-in input{flex:1;background:#0a0a14;border:1px solid #23233a;border-radius:24px;
-    padding:10px 16px;color:#fff;font-size:14px;outline:none}
-  #sd-chat-in button{background:#00d4ff;border:none;border-radius:50%;width:42px;height:42px;cursor:pointer;font-size:18px;flex-shrink:0}`;
+  .sd-bot{background:#F5F3EE;color:#14171F;align-self:flex-start;border-bottom-left-radius:4px}
+  .sd-user{background:#0E9F6E;color:#FFFFFF;align-self:flex-end;border-bottom-right-radius:4px;font-weight:600}
+  #sd-chat-in{display:flex;border-top:1px solid rgba(20,23,31,.12);padding:12px;gap:8px}
+  #sd-chat-in input{flex:1;background:#FFFFFF;border:1px solid rgba(20,23,31,.2);border-radius:24px;
+    padding:10px 16px;color:#14171F;font-size:14px;outline:none}
+  #sd-chat-in button{background:#0E9F6E;border:none;border-radius:50%;width:42px;height:42px;cursor:pointer;font-size:18px;flex-shrink:0}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   const btn = document.createElement('button');
@@ -127,7 +127,7 @@
       quick.forEach(q => {
         const b = document.createElement('button');
         b.textContent = q;
-        b.style.cssText = 'background:#1e1e30;color:#00d4ff;border:1px solid #00d4ff;border-radius:20px;padding:6px 12px;font-size:12px;cursor:pointer';
+        b.style.cssText = 'background:#F5F3EE;color:#0E9F6E;border:1px solid #0E9F6E;border-radius:20px;padding:6px 12px;font-size:12px;cursor:pointer';
         b.onclick = () => { input.value = q; send(); };
         qr.appendChild(b);
       });

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" sizes="32x32" href="https://shawdrafts.github.io/images/favicon-32x32.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Marketing Tools — SEO Checker, Palette, Caption Generator | ShawDrafts</title>
+<meta name="description" content="Free tools by ShawDrafts: SEO title and meta checker with Google preview, brand colour palette generator, Instagram caption and hashtag generator, word counter and website launch checklist.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://shawdrafts.github.io/tools/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Marketing Tools — ShawDrafts">
+<meta property="og:description" content="SEO checker, colour palette, caption generator, word counter and launch checklist. Free, no sign-up.">
+<meta property="og:image" content="https://shawdrafts.github.io/images/hero.jpg">
+<meta property="og:url" content="https://shawdrafts.github.io/tools/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css">
+<style>
+.tool{max-width:820px;margin:0 auto 2.2rem}
+.tool input[type=text],.tool textarea,.tool select{width:100%;padding:.85rem 1rem;border-radius:12px;border:1px solid var(--border);background:#fff;color:#14171F;font-size:1rem;margin-bottom:.9rem}
+.tool label{font-weight:700;display:block;margin-bottom:.4rem}
+.serp{background:#fff;border:1px solid var(--border);border-radius:14px;padding:1.1rem 1.3rem;margin:1rem 0;font-family:Arial,sans-serif}
+#palette{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.8rem;margin:1rem 0}
+.swatch{height:110px;border:0;border-radius:14px;cursor:pointer;display:flex;align-items:flex-end;padding:.6rem;color:#fff;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.45);transition:transform .25s ease}
+.swatch:hover{transform:translateY(-4px) scale(1.02)}
+.launch-check{width:20px;height:20px;vertical-align:-4px;margin-right:.6rem}
+.tool li{margin-bottom:.7rem;color:var(--dim);line-height:1.7;list-style:none}
+.tool ul{padding-left:0}
+@media print{header,footer,#sd-quote-btn,#sd-top,.finder-actions{display:none!important}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ShawDrafts Free Marketing Tools","url":"https://shawdrafts.github.io/tools/","applicationCategory":"BusinessApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Syed Haider Ali Shah Bukhari"}}</script>
+</head>
+<body>
+<header>
+<a class="brand" href="/"><img width="320" height="64" src="https://shawdrafts.github.io/images/logo.png" alt="ShawDrafts" class="brand-logo"></a>
+<button id="menu-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+<nav><a href="/">Home</a><a href="/gigs/">Gigs</a><a href="/tools/">Free Tools</a><a href="/shopify/">Shopify</a><a href="/social/">Social</a><a href="/certs/">Certs</a><a href="/reviews/">Reviews</a><a href="/contact/">Contact</a><a href="/about/">About</a></nav>
+</header>
+<main class="wrap">
+<h1 class="section-title">Free Marketing Tools</h1>
+<p style="color:var(--dim);max-width:760px;margin-bottom:2.5rem">Play, check and improve — free, no sign-up, everything runs in your browser. Like a tool? ShawDrafts can do the full job for you from $10.</p>
+
+<section class="tool finder-box">
+<h2>SEO Title &amp; Meta Checker</h2>
+<p>Paste your page title and meta description. Get a score, fixes and a Google-style preview.</p>
+<label for="tool-title">Page title</label>
+<input type="text" id="tool-title" placeholder="e.g. Best Logo Design Checklist for Small Businesses">
+<label for="tool-meta">Meta description</label>
+<textarea id="tool-meta" rows="3" placeholder="Describe your page in 120-160 characters and end with an action."></textarea>
+<div class="serp" id="serp-preview"></div>
+<div class="finder-result" id="seo-result"></div>
+<div class="finder-actions">
+<a class="btn" id="seo-share" href="https://wa.me/923284411298" target="_blank" rel="noopener">Send my score on WhatsApp</a>
+<button class="btn btn-outline" id="seo-copylink" type="button">Copy share link</button>
+</div>
+</section>
+
+<section class="tool finder-box">
+<h2>Brand Colour Palette Generator</h2>
+<p>Tap for a fresh palette. Click any colour to copy it — then imagine it on your logo and posts.</p>
+<div id="palette"></div>
+<div class="finder-actions">
+<button class="btn" id="palette-btn" type="button">New palette</button>
+<a class="btn btn-outline" href="https://wa.me/923284411298?text=Hi%20ShawDrafts!%20I%20found%20a%20colour%20palette%20I%20like.%20Can%20you%20build%20my%20brand%20kit%3F" target="_blank" rel="noopener">Build my brand kit</a>
+</div>
+</section>
+
+<section class="tool finder-box">
+<h2>Instagram Caption &amp; Hashtag Generator</h2>
+<label for="cap-topic">Topic</label>
+<input type="text" id="cap-topic" placeholder="e.g. handmade candles for cosy homes">
+<label for="cap-tone">Tone</label>
+<select id="cap-tone"><option value="bold">Bold</option><option value="friendly">Friendly</option><option value="educational">Educational</option></select>
+<textarea id="cap-out" rows="5" readonly placeholder="Your caption will appear here"></textarea>
+<div class="finder-actions">
+<button class="btn" id="cap-btn" type="button">Generate caption</button>
+<button class="btn btn-outline" id="cap-copy" type="button">Copy caption</button>
+</div>
+</section>
+
+<section class="tool finder-box">
+<h2>Word Counter &amp; Reading Time</h2>
+<textarea id="wc-text" rows="5" placeholder="Paste your article, caption or script here"></textarea>
+<div class="finder-result" id="wc-out"><strong>0 words</strong></div>
+</section>
+
+<section class="tool finder-box">
+<h2>Website Launch Checklist</h2>
+<p>Tick items off — progress saves in your browser, so you can come back and finish.</p>
+<ul>
+<li><label><input type="checkbox" class="launch-check">Clear headline: what you sell, for whom</label></li>
+<li><label><input type="checkbox" class="launch-check">One main call to action on every page</label></li>
+<li><label><input type="checkbox" class="launch-check">Mobile check: text readable, buttons tappable</label></li>
+<li><label><input type="checkbox" class="launch-check">Title + meta description on every page</label></li>
+<li><label><input type="checkbox" class="launch-check">Fast images: resized and compressed</label></li>
+<li><label><input type="checkbox" class="launch-check">Trust proof: samples, certificates or reviews</label></li>
+<li><label><input type="checkbox" class="launch-check">WhatsApp / contact link that actually works</label></li>
+<li><label><input type="checkbox" class="launch-check">Sitemap submitted to Google Search Console</label></li>
+</ul>
+<div class="finder-result" id="check-progress">0 of 8 done</div>
+<div class="finder-actions">
+<button class="btn btn-outline" id="print-btn" type="button">Print / save as PDF</button>
+<a class="btn" href="/contact/">Get a free 3-point site check</a>
+</div>
+</section>
+</main>
+<footer>
+<b>SHAWDRAFTS</b> — practical marketing for growing businesses.
+<div class="flinks"><a href="/">Home</a><a href="/gigs/">Gigs</a><a href="https://www.fiverr.com/shawdrafts" target="_blank" rel="noopener">Fiverr</a><a href="https://wa.me/923284411298" target="_blank" rel="noopener">WhatsApp</a></div>
+&copy; 2026 ShawDrafts. All rights reserved.
+</footer>
+<script src="/chat.js" defer></script>
+<script src="/animate.js" defer></script>
+<script src="/tools.js" defer></script>
+<script>document.getElementById("menu-toggle").onclick=function(){document.querySelector("nav").classList.toggle("open")};</script>
+</body>
+</html>

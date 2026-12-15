@@ -4,6 +4,8 @@
 
 Also available by custom quote: Google Ads audits, email marketing setup, SEO mini-audits, social content calendars, YouTube thumbnails, brand identity kits, resumes and business cards, Canva template packs, CSV/data automation with Python, and landing page copy.
 
+- [All 60 services](https://shawdrafts.github.io/services/): writing, design, websites, Shopify stores, marketing, Python data automation.
+
 ## Services
 - [Fiverr gigs and packages](https://shawdrafts.github.io/gigs/): SEO writing, Instagram design and logo design packages ($10/$25/$45), portfolio of websites and stores built.
 - [Shopify store service](https://shawdrafts.github.io/shopify/): Shopify store design and setup, custom quote via WhatsApp or Fiverr.

@@ -403,3 +403,7 @@ nav a:hover::after,nav a.sd-active::after{width:100%}
 .finder-box:hover{box-shadow:0 18px 42px rgba(20,23,31,.12)}
 a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #0E9F6E;outline-offset:2px}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+
+.sd-trustbar{background:#12151C;color:#D7DDF0;text-align:center;padding:.8rem 1rem;font-size:.92rem;letter-spacing:.3px}
+.sd-trustbar b{color:#34D399}
+@media(max-width:640px){body{padding-bottom:84px}#sd-top{display:none!important}.sd-quote-card{max-height:90vh;overflow:auto}}

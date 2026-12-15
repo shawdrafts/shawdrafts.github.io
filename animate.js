@@ -97,7 +97,8 @@ document.addEventListener('DOMContentLoaded', () => {
     '<option>YouTube thumbnails</option><option>Shopify store</option><option>WordPress website</option><option>Google Ads audit / setup</option>' +
     '<option>Email marketing</option><option>Python / data automation</option><option>Other</option></select>' +
     '<input id="sd-q-detail" type="text" placeholder="One line about your project (optional)">' +
-    '<button class="btn" id="sd-q-send" style="width:100%">Continue on WhatsApp</button></div>';
+    '<button class="btn" id="sd-q-send" style="width:100%">Continue on WhatsApp</button>' +
+    '<p id="sd-q-fallback" style="text-align:center;margin-top:.9rem">No WhatsApp? <a href="/contact/">Use the contact form</a> or <a href="https://www.fiverr.com/shawdrafts" target="_blank" rel="noopener">order on Fiverr</a>.</p></div>';
   document.body.appendChild(modal);
   qb.onclick = () => modal.classList.add('sd-open');
   modal.addEventListener('click', e => { if (e.target === modal || e.target.classList.contains('sd-quote-close')) modal.classList.remove('sd-open'); });

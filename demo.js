@@ -13,6 +13,8 @@ var palettes=[['#0E9F6E','#0B3D2A','#FAF6EF','#E85D3F'],['#E85D3F','#3A1408','#F
 var P=palettes[(n-1)%5];
 function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var products=[['Everyday Essential',29],['Signature Piece',49],['Premium Edition',89],['Classic Favourite',39],['Limited Collection',119],['Starter Kit',24]];
+var aiMap={'resume-cv-writing':'ai-cv','youtube-banner-art':'ai-banner','logo-design':'ai-logo','youtube-thumbnails':'ai-thumbnail','business-card-design':'ai-card','instagram-post-design':'ai-post','shopify-store-setup':'ai-store','certificate-design':'ai-certificate','poster-design':'ai-poster','business-website-build':'ai-website','instagram-carousels':'ai-carousel','full-brand-kit':'ai-brandkit','menu-price-list-design':'ai-menu','invitation-design':'ai-invitation','e-book-cover-design':'ai-ebook','presentation-design':'ai-presentation'};
+var aiHero=(n===1&&aiMap[slug])?'<img class="ai-sample" loading="lazy" src="/images/'+aiMap[slug]+'.webp" alt="'+esc(svc)+' design sample">':'';
 var demo='';
 var isShop=/shopify|store-design|product-listing|collection/.test(slug);
 if((cat==='Stores'||cat==='Websites')&&isShop){
@@ -73,7 +75,7 @@ if((cat==='Stores'||cat==='Websites')&&isShop){
  else if(slug.indexOf('ad-copy')>-1){wh='<div class="ad-mock"><span>Sponsored</span><b>'+esc(brand)+'</b><h3>'+esc(a.headline)+'</h3><p>'+esc(a.excerpt)+'</p><button class="demo-btn">Learn more</button></div>';}
  else if(slug.indexOf('video-script')>-1){wh='<div class="phone-mock"><b>0:00 Hook</b><p>'+esc(a.headline)+'</p><b>0:05 Value</b><p>'+esc(a.excerpt)+'</p><b>0:25 CTA</b><p>Follow for part two.</p></div>';}
  else if(slug.indexOf('landing')>-1||slug.indexOf('about')>-1){wh='<div class="landing-mock"><span>'+esc(brand)+'</span><h3>'+esc(a.headline)+'</h3><p>'+esc(a.excerpt)+'</p><button class="demo-btn">Get started</button></div>';}
- demo=wh+'<div class="reader"><div class="reader-progress"><span id="read-bar"></span></div><div class="kicker">'+esc(svc)+' · '+esc(a.client)+'</div><h2>'+esc(a.headline)+'</h2><div class="byline">By ShawDrafts · Concept sample · 4 min read</div><img class="wide" src="'+img(1200,600,'article')+'" alt="">'+
+ demo=aiHero?aiHero:wh+'<div class="reader"><div class="reader-progress"><span id="read-bar"></span></div><div class="kicker">'+esc(svc)+' · '+esc(a.client)+'</div><h2>'+esc(a.headline)+'</h2><div class="byline">By ShawDrafts · Concept sample · 4 min read</div><img class="wide" src="'+img(1200,600,'article')+'" alt="">'+
  '<div class="toc"><b>In this piece</b><a href="#sec1">The opening</a><a href="#sec2">Why it works</a><a href="#sec3">The takeaway</a></div>'+
  '<h3 id="sec1">The opening</h3><p class="lead">'+esc(a.excerpt)+'</p><h3 id="sec2">Why it works</h3><p>'+esc(a.details)+'</p><h3 id="sec3">The takeaway</h3><p>Good writing earns the next click: a clear promise, proof in plain language, and one obvious next step for the reader.</p>'+
  '<button class="demo-btn" onclick="window.print()">Save / print this sample</button></div>';
@@ -107,6 +109,7 @@ if((cat==='Stores'||cat==='Websites')&&isShop){
  '<pre class="code"># ShawDrafts automation concept\nclean_data("input.csv")  # dedupe, trim, fix formats\nsave_report("output.xlsx")</pre>'+
  '<button class="demo-btn" id="copy-code">Copy snippet</button></div>';
 }
+if(aiHero)demo=aiHero;
 var wa='https://wa.me/923284411298?text='+encodeURIComponent('Hi ShawDrafts! I opened your live sample "'+a.title+'" ('+svc+') and want one like this for my brand.');
 var prev=n>1?'<a class="btn btn-outline" href="/demo/?service='+slug+'&sample='+(n-1)+'">← Previous sample</a>':'';
 var next=n<5?'<a class="btn btn-outline" href="/demo/?service='+slug+'&sample='+(n+1)+'">Next sample →</a>':'';

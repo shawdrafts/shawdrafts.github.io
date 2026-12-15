@@ -14,7 +14,8 @@ var P=palettes[(n-1)%5];
 function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var products=[['Everyday Essential',29],['Signature Piece',49],['Premium Edition',89],['Classic Favourite',39],['Limited Collection',119],['Starter Kit',24]];
 var demo='';
-if(cat==='Stores'||cat==='Websites'){
+var isShop=/shopify|store-design|product-listing|collection/.test(slug);
+if((cat==='Stores'||cat==='Websites')&&isShop){
  demo='<div class="demo-site" style="--acc:'+P[0]+';--dark:'+P[1]+';--bg:'+P[2]+'">'+
  '<div class="demo-topbar">Free delivery over $50 · Easy returns · Secure checkout</div>'+
  '<header class="demo-header"><div class="demo-logo"><span>'+initials+'</span>'+esc(brand)+'</div><nav class="demo-nav">'+
@@ -29,6 +30,18 @@ if(cat==='Stores'||cat==='Websites'){
  '<section class="demo-panel" data-panel="Contact" hidden><h3>Contact us</h3><p>Questions about an order, sizing or delivery? Message us and a human replies.</p><input placeholder="Your email"><textarea placeholder="How can we help?"></textarea><button class="demo-btn" id="contact-send">Send message</button></section>'+
  '<section class="demo-panel" data-panel="Cart" hidden><h3>Your cart</h3><div id="cart-items"><p>Your cart is empty. Add something from Products.</p></div><button class="demo-btn" id="checkout-btn">Checkout</button></section>'+
  '<footer class="demo-footer"><b>'+esc(brand)+'</b><span>Home · Products · About · Contact</span><span>© 2026 '+esc(brand)+' — concept sample by ShawDrafts</span></footer></div>';
+}else if(cat==='Stores'||cat==='Websites'){
+ var wh2='';
+ if(slug.indexOf('blog')>-1){wh2='<div class="blog-grid">'+[1,2,3].map(function(i){return '<article><img loading="lazy" src="'+img(600,400,'bl'+i)+'" alt=""><b>'+esc(a.headline)+'</b><span>Guide · 4 min read</span></article>'}).join('')+'</div>';}
+ else if(slug.indexOf('portfolio')>-1){wh2='<div class="blog-grid">'+['Project One','Project Two','Project Three'].map(function(s,i){return '<article><img loading="lazy" src="'+img(600,450,'pf'+i)+'" alt=""><b>'+s+'</b><span>Case study</span></article>'}).join('')+'</div>';}
+ else if(slug.indexOf('speed')>-1){wh2='<div class="score-mock"><b>94</b><span>Performance score</span><p>Load time 1.8s · Images optimised · Cache on</p></div>';}
+ else if(slug.indexOf('seo-meta')>-1||slug.indexOf('store-seo')>-1){wh2='<div class="serp-mock"><span>'+slug+'.com</span><h3>'+esc(a.headline)+'</h3><p>'+esc(a.excerpt)+'</p></div>';}
+ else if(slug.indexOf('redirect')>-1){wh2='<div class="kw-table"><div><b>Old URL</b><b>→</b><b>New URL</b></div><div><span>/old-page</span><span>301</span><span>/new-page</span></div><div><span>/gone</span><span>301</span><span>/collections/all</span></div></div>';}
+ else if(slug.indexOf('discount')>-1){wh2='<div class="discount-mock"><span>Limited offer</span><h3>'+esc(a.headline)+'</h3><b>Code: WELCOME10</b></div>';}
+ else if(slug.indexOf('domain')>-1){wh2='<div class="roadmap"><div>1. Choose domain name</div><div>2. Connect hosting</div><div>3. SSL + email setup</div></div>';}
+ else if(slug.indexOf('redesign')>-1){wh2='<div class="card-pair"><div class="gbp-mock"><b>Before</b><p>Cluttered, slow, unclear offer.</p></div><div class="gbp-mock"><b>After</b><p>'+esc(a.headline)+'</p></div></div>';}
+ else{wh2='<div class="landing-mock"><span>'+esc(brand)+'</span><h3>'+esc(a.headline)+'</h3><p>'+esc(a.excerpt)+'</p><button class="demo-btn">Contact us</button></div>';}
+ demo='<div class="demo-site" style="--acc:'+P[0]+';--dark:'+P[1]+'"><header class="demo-header"><div class="demo-logo"><span>'+initials+'</span>'+esc(brand)+'</div></header><section style="padding:1.4rem"><div class="kicker">'+esc(svc)+' Sample</div><h2>'+esc(a.headline)+'</h2>'+wh2+'<p>'+esc(a.details)+'</p></section><footer class="demo-footer"><b>'+esc(brand)+'</b><span>© 2026 — concept sample by ShawDrafts</span></footer></div>';
 }else if(cat==='Design'){
  var hero='';
  var cap=function(t){return '<p class="demo-cap">'+t+'</p>'};
@@ -72,6 +85,8 @@ if(cat==='Stores'||cat==='Websites'){
  else if(slug.indexOf('tiktok')>-1){mh='<div class="phone-mock tall"><img loading="lazy" src="'+img(600,1000,'tt')+'" alt=""><b>'+esc(a.headline)+'</b><span>@'+slug+'</span></div>';}
  else if(slug.indexOf('profile')>-1){mh='<div class="profile-mock"><div class="logo-mark">'+initials+'</div><h3>'+esc(brand)+'</h3><p>'+esc(a.headline)+'</p><span>Posts · Followers · Following</span></div>';}
  else if(slug.indexOf('seo-mini')>-1){mh='<div class="score-mock"><b>72</b><span>SEO health score</span><p>Titles ✓ · Speed ⚠ · Internal links ⚠</p></div>';}
+ else if(slug.indexOf('ads')>-1){mh='<div class="ad-mock"><span>Ad preview</span><b>'+esc(brand)+'</b><h3>'+esc(a.headline)+'</h3><p>'+esc(a.excerpt)+'</p><button class="demo-btn">Shop now</button></div>';}
+ else if(slug.indexOf('hubspot')>-1){mh='<div class="inbox-mock"><div><b>'+esc(brand)+'</b><p><strong>'+esc(a.headline)+'</strong></p><p>'+esc(a.excerpt)+'</p></div></div>';}
  else if(slug.indexOf('roadmap')>-1||slug.indexOf('strategy')>-1){mh='<div class="roadmap">'+['Month 1: Foundation','Month 2: Content engine','Month 3: Optimise winners'].map(function(s){return '<div>'+s+'</div>'}).join('')+'</div>';}
  var bars=[42,58,51,72,66,88];
  demo=mh+'<div class="dash" style="--acc:'+P[0]+'"><div class="dash-head"><b>'+esc(brand)+' — Campaign Dashboard</b><span>Concept sample</span></div><h2>'+esc(a.headline)+'</h2>'+

@@ -491,3 +491,12 @@ nav a.nav-cta::after{display:none}
 .doc-flow div{background:#fff;color:#222;border-radius:12px;padding:1.1rem 1.4rem;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.08)}
 .folder-mock{display:grid;gap:.6rem}.folder-mock div{background:#fff;color:#222;border-radius:10px;padding:.9rem 1.1rem;font-weight:600}
 @media(max-width:640px){.cv-mock,.product-page{grid-template-columns:1fr}.cal-grid{grid-template-columns:repeat(4,1fr)}}
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.blog-grid article{background:#fff;color:#222;border-radius:14px;overflow:hidden;padding-bottom:1rem}
+.blog-grid img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.blog-grid b,.blog-grid span{display:block;padding:.4rem 1rem}.blog-grid span{color:#777;font-size:.85rem}
+.serp-mock{background:#fff;color:#222;border-radius:14px;padding:1.4rem}
+.serp-mock span{color:#188038}.serp-mock h3{color:#1a0dab;font-size:1.4rem;margin:.3rem 0}
+.discount-mock{background:linear-gradient(135deg,#0E9F6E,#0B3D2A);color:#fff;border-radius:16px;padding:2rem;text-align:center}
+.discount-mock b{background:#fff;color:#0B3D2A;padding:.4rem 1rem;border-radius:8px}
+@media(max-width:640px){.blog-grid{grid-template-columns:1fr}}

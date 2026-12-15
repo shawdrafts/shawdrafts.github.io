@@ -500,3 +500,17 @@ nav a.nav-cta::after{display:none}
 .discount-mock{background:linear-gradient(135deg,#0E9F6E,#0B3D2A);color:#fff;border-radius:16px;padding:2rem;text-align:center}
 .discount-mock b{background:#fff;color:#0B3D2A;padding:.4rem 1rem;border-radius:8px}
 @media(max-width:640px){.blog-grid{grid-template-columns:1fr}}
+/* Rich design upgrade */
+.cv-mock aside img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #fff}
+.cv-mock aside i{font-style:normal;opacity:.9}
+.yt-banner{aspect-ratio:16/7}.yt-safe{inset:10% 18%;background:rgba(0,0,0,.35);backdrop-filter:blur(2px)}
+.yt-safe em{background:#e62117;color:#fff;padding:.25rem .9rem;border-radius:6px;font-style:normal;font-weight:800}
+.logo-vars{background:linear-gradient(160deg,#fff,#f3efe6);border-radius:16px;padding:2rem}
+.logo-mark.xl{border-radius:50%;box-shadow:0 0 0 6px #fff,0 0 0 9px var(--acc)}
+.cert-mock{border:10px double var(--acc);background:radial-gradient(circle at center,#fffdf5,#f7ecd2)}
+.invite-mock{border:6px double #b8860b;background:linear-gradient(#fffdf5,#fdf3d8)}
+.invite-mock h3{font-size:2rem}
+.ebook-mock{transform:perspective(900px) rotateY(-8deg)}
+.canva-grid .ig-mini b{font-size:1.15rem}
+.slide-mock{box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.biz-card.big{box-shadow:0 14px 30px rgba(0,0,0,.18)}

@@ -356,3 +356,14 @@ footer { background: #12151C; color: #A5B0C4; border-top-color: rgba(255,255,255
 footer a { color: #D7DDF0; }
 footer a:hover { color: #34D399; }
 @media (max-width: 640px) { nav { background: #12151C; } }
+
+/* Package Finder (Dec 2026) */
+.finder-box{border:1px solid var(--border);border-radius:20px;padding:2rem;margin:1rem 0 0;background:linear-gradient(135deg,rgba(14,159,110,.08),rgba(232,93,63,.08))}
+.finder-box p{color:var(--dim);margin-bottom:1.2rem}
+.finder-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.2rem}
+.finder-grid label{font-weight:700;font-size:.9rem;display:block;margin-bottom:.45rem}
+.finder-grid select{width:100%;padding:.85rem 1rem;border-radius:12px;border:1px solid var(--border);background:var(--bg2);color:var(--white);font-size:1rem}
+.finder-result{border:1px dashed var(--border);border-radius:14px;padding:1.1rem 1.3rem;color:var(--dim);line-height:1.7;margin-bottom:1.2rem}
+.finder-result strong{color:var(--white);font-size:1.1rem}
+.finder-actions{display:flex;gap:.8rem;flex-wrap:wrap}
+@media(max-width:640px){.finder-grid{grid-template-columns:1fr}.finder-box{padding:1.4rem 1.1rem}}

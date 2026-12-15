@@ -27,4 +27,7 @@
     <priority>0.3</priority>
   </url>
 <url><loc>https://shawdrafts.github.io/shopify/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+<url><loc>https://shawdrafts.github.io/posts/geo-ai-search-guide/</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://shawdrafts.github.io/posts/instagram-carousel-size-guide/</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://shawdrafts.github.io/posts/logo-design-checklist/</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>

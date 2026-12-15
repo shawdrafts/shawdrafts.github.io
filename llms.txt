@@ -1,0 +1,26 @@
+# ShawDrafts
+
+> ShawDrafts is the freelance practice of Syed Haider Ali Shah Bukhari, based in Burewala, Punjab, Pakistan, serving clients worldwide. Services: SEO blog and article writing, Canva design, Instagram posts and carousels, logo design, WordPress websites, Shopify stores, Google Ads setup and Python automation scripts. 59+ professional certifications (HubSpot, Google, Canva, Coursera, Meta, TikTok). Fiverr gigs start at $10.
+
+## Services
+- [Fiverr gigs and packages](https://shawdrafts.github.io/gigs/): SEO writing, Instagram design and logo design packages ($10/$25/$45), portfolio of websites and stores built.
+- [Shopify store service](https://shawdrafts.github.io/shopify/): Shopify store design and setup, custom quote via WhatsApp or Fiverr.
+- [Certifications](https://shawdrafts.github.io/certs/): 59+ certificates by issuer.
+- [About](https://shawdrafts.github.io/about/): background and story.
+- [Contact](https://shawdrafts.github.io/contact/): WhatsApp, Fiverr, Instagram and email.
+
+## Guides
+- [GEO Guide 2026: How to Get Cited by AI Search](https://shawdrafts.github.io/posts/geo-ai-search-guide/)
+- [Instagram Carousel Size Guide 2026: 4:5 vs 3:4](https://shawdrafts.github.io/posts/instagram-carousel-size-guide/)
+- [Logo Design Checklist: 12 Things to Check Before You Pay](https://shawdrafts.github.io/posts/logo-design-checklist/)
+- [What Is AEO? Answer Engine Optimization](https://shawdrafts.github.io/posts/what-is-aeo/)
+- [Inbound Marketing 101](https://shawdrafts.github.io/posts/inbound-marketing-101/)
+- [Email Subject Lines That Get Opened](https://shawdrafts.github.io/posts/email-subject-lines/)
+- [Turn Followers Into Customers](https://shawdrafts.github.io/posts/followers-to-customers/)
+- [Revenue Operations, Explained Simply](https://shawdrafts.github.io/posts/revenue-operations/)
+- [AI Studios Review](https://shawdrafts.github.io/posts/ai-studios-review/)
+
+## Profiles
+- Fiverr: https://www.fiverr.com/shawdrafts
+- Instagram: https://www.instagram.com/ha_shaw_official/
+- LinkedIn: https://www.linkedin.com/in/syed-haider-ali-shah-bukhari-542963445

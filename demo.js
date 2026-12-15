@@ -7,7 +7,7 @@ var svc=a.service, cat=a.category;
 document.title=a.title+' — Live Sample | ShawDrafts';var cl=document.createElement('link');cl.rel='canonical';cl.href=location.origin+'/samples/'+slug+'/';document.head.appendChild(cl);
 var seed=slug+n;
 var img=function(w,h,s){return 'https://picsum.photos/seed/'+seed+(s||'')+'/'+w+'/'+h;};
-var brand=(a.client||'Brand').replace(/^[^:]{2,30}:\s*/,'').replace(/['\"]/g,'').trim()||'Brand'; if(brand.length>42)brand=brand.split(/[—,-]/)[0].trim();
+var brand=(a.client||'Brand'); var qm=brand.match(/'([^']+)'/); if(qm)brand=qm[1]; else brand=brand.replace(/^[^:]{2,30}:\s*/,'').replace(/['\"]/g,'').trim(); if(brand.length>42)brand=brand.split(/[—,-]/)[0].trim(); brand=brand||'Brand';
 var initials=brand.split(/\s+/).map(function(w){return w[0]}).join('').slice(0,2).toUpperCase()||'SD';
 var palettes=[['#0E9F6E','#0B3D2A','#FAF6EF','#E85D3F'],['#E85D3F','#3A1408','#FFF7ED','#2563EB'],['#2563EB','#0F1F4B','#EEF4FF','#F59E0B'],['#8B5CF6','#2A1052','#F5F0FF','#0E9F6E'],['#0F766E','#042F2E','#ECFDF5','#E85D3F']];
 var P=palettes[(n-1)%5];

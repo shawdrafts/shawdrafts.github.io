@@ -168,7 +168,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const svcOrder = Object.keys(window.SD_SAMPLES).filter(k => window.SD_SAMPLES[k][0].category === cat)
       .sort((x, y) => window.SD_SAMPLES[x][0].service.localeCompare(window.SD_SAMPLES[y][0].service));
     const sIdx = svcOrder.indexOf(slug), rows = Math.ceil(svcOrder.length * 5 / 5);
-    const sheet = '/images/samples-' + cat.toLowerCase().replace(/[^a-z]+/g, '-') + '.webp';
+    const sheet = '/images/samples-' + cat.toLowerCase().replace(/[^a-z]+/g, '-') + '.webp?v=2';
     gal.innerHTML = '<div class="work-grid">' + arr.map((a, i) => {
       const tile = sIdx * 5 + i, col = tile % 5, row = Math.floor(tile / 5);
       const pos = (col / 4 * 100) + '% ' + (rows > 1 ? row / (rows - 1) * 100 : 0) + '%';
@@ -178,7 +178,7 @@ document.addEventListener('DOMContentLoaded', () => {
       '<div style="padding:1.3rem"><div class="tag">Live Demo ' + (i + 1) + '</div><h3>' + a.title + '</h3>' +
       '<p>' + a.client + '</p><p><b>' + a.headline + '</b></p>' +
       '<span class="btn">Open live sample →</span></div></div></a>';}).join('') + '</div>' +
-      '<p style="color:var(--dim);margin-top:1.4rem">Har sample khulta hai apne alag page par — navigation, buttons, products, sab clickable. Neeche details bhi milengi: header, pages, footer, functions.</p>';
+      '<p style="color:var(--dim);margin-top:1.4rem">Each sample opens on its own page — click everything inside it. Full details below: header, pages, footer and functions.</p>';
     const first = document.querySelector('article.sample');
     if (first) main.insertBefore(gal, first); else main.appendChild(gal);
   };

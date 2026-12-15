@@ -195,3 +195,10 @@ document.addEventListener('DOMContentLoaded', () => {
       if (gigs && gigs.nextSibling) nav.insertBefore(a, gigs.nextSibling); else nav.appendChild(a); }
   });
 });
+
+// No floating quote button on samples/demo (it covered sample buttons)
+document.addEventListener('DOMContentLoaded', () => {
+  if (/^\/(samples|demo)\//.test(location.pathname)) {
+    const b = document.getElementById('sd-quote-btn'); if (b) b.remove();
+  }
+});

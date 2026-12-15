@@ -136,3 +136,17 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 });
+
+// Live demo buttons on sample pages
+document.addEventListener('DOMContentLoaded', () => {
+  const m = location.pathname.match(/^\/samples\/([^/]+)\//);
+  if (!m) return;
+  document.querySelectorAll('article.sample').forEach((art, i) => {
+    const p = art.querySelector('.sample-body p:last-of-type') || art.querySelector('.sample-body');
+    const a = document.createElement('a');
+    a.className = 'btn'; a.style.marginRight = '.6rem';
+    a.href = '/demo/?service=' + m[1] + '&sample=' + (i + 1);
+    a.textContent = 'Open live clickable demo';
+    if (p) p.prepend(a);
+  });
+});

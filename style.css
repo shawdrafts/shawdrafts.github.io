@@ -410,3 +410,4 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
 
 nav a.nav-cta{background:#0E9F6E;color:#fff!important;border-radius:50px;padding:.55rem 1.1rem;font-weight:800}
 nav a.nav-cta::after{display:none}
+@media(max-width:640px){#sd-quote-btn{padding:.65rem 1rem;font-size:.9rem;left:12px;bottom:12px}}

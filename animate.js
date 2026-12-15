@@ -168,7 +168,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const svcOrder = Object.keys(window.SD_SAMPLES).filter(k => window.SD_SAMPLES[k][0].category === cat)
       .sort((x, y) => window.SD_SAMPLES[x][0].service.localeCompare(window.SD_SAMPLES[y][0].service));
     const sIdx = svcOrder.indexOf(slug), rows = Math.ceil(svcOrder.length * 5 / 5);
-    const sheet = '/images/samples-' + cat.toLowerCase().replace(/[^a-z]+/g, '-') + '.jpg';
+    const sheet = '/images/samples-' + cat.toLowerCase().replace(/[^a-z]+/g, '-') + '.webp';
     gal.innerHTML = '<div class="work-grid">' + arr.map((a, i) => {
       const tile = sIdx * 5 + i, col = tile % 5, row = Math.floor(tile / 5);
       const pos = (col / 4 * 100) + '% ' + (rows > 1 ? row / (rows - 1) * 100 : 0) + '%';
@@ -183,4 +183,15 @@ document.addEventListener('DOMContentLoaded', () => {
     if (first) main.insertBefore(gal, first); else main.appendChild(gal);
   };
   document.body.appendChild(s);
+});
+
+// Nav consistency: add Services/Samples where missing
+document.addEventListener('DOMContentLoaded', () => {
+  const nav = document.querySelector('nav'); if (!nav) return;
+  const has = href => !!nav.querySelector('a[href="' + href + '"]');
+  const gigs = nav.querySelector('a[href="/gigs/"]');
+  [['/services/','Services'],['/samples/','Samples']].reverse().forEach(([href,label]) => {
+    if (!has(href)) { const a=document.createElement('a'); a.href=href; a.textContent=label;
+      if (gigs && gigs.nextSibling) nav.insertBefore(a, gigs.nextSibling); else nav.appendChild(a); }
+  });
 });

@@ -4,7 +4,7 @@ var slug=q.get('service')||'logo-design', n=Math.max(1,Math.min(5,parseInt(q.get
 var arr=(window.SD_SAMPLES||{})[slug]||[];
 var a=arr[n-1]||arr[0]; if(!a){document.getElementById('demo-root').innerHTML='<p>Sample not found. <a href="/samples/">Browse samples</a></p>';return;}
 var svc=a.service, cat=a.category;
-document.title=a.title+' — Live Sample | ShawDrafts';
+document.title=a.title+' — Live Sample | ShawDrafts';var cl=document.createElement('link');cl.rel='canonical';cl.href=location.origin+'/samples/'+slug+'/';document.head.appendChild(cl);
 var seed=slug+n;
 var img=function(w,h,s){return 'https://picsum.photos/seed/'+seed+(s||'')+'/'+w+'/'+h;};
 var brand=(a.client||'Brand').split('—').pop().split('-').pop().trim()||'Brand';
@@ -20,10 +20,10 @@ if(cat==='Stores'||cat==='Websites'){
  '<header class="demo-header"><div class="demo-logo"><span>'+initials+'</span>'+esc(brand)+'</div><nav class="demo-nav">'+
  ['Home','Products','About','Contact','Cart'].map(function(t,i){return '<button data-tab="'+t+'" class="'+(i===0?'on':'')+'">'+t+(t==='Cart'?' (<b id="cart-count">0</b>)':'')+'</button>'}).join('')+
  '</nav></header>'+
- '<section class="demo-panel" data-panel="Home"><div class="demo-hero"><div><div class="kicker">'+esc(cat)+' Sample</div><h2>'+esc(a.headline)+'</h2><p>'+esc(a.excerpt)+'</p><button class="demo-btn" data-goto="Products">Shop the collection</button> <button class="demo-btn ghost" data-goto="About">Our story</button></div><img src="'+img(900,700,'hero')+'" alt=""></div>'+
+ '<section class="demo-panel" data-panel="Home"><div class="demo-hero"><div><div class="kicker">'+esc(cat)+' Sample</div><h2>'+esc(a.headline)+'</h2><p>'+esc(a.excerpt)+'</p><button class="demo-btn" data-goto="Products">Shop the collection</button> <button class="demo-btn ghost" data-goto="About">Our story</button></div><img loading="lazy" src="'+img(900,700,'hero')+'" alt=""></div>'+
  '<div class="demo-strip"><span>✓ Secure checkout</span><span>✓ Fast dispatch</span><span>✓ Easy returns</span><span>✓ Human support</span></div></section>'+
  '<section class="demo-panel" data-panel="Products" hidden><h3>What we keep in stock</h3><div class="chips">'+['All','Featured','New','Sale'].map(function(c,i){return '<button class="chip'+(i===0?' on':'')+'" data-chip="'+c+'">'+c+'</button>'}).join('')+'</div><div class="product-grid">'+
- products.map(function(p,i){return '<div class="product" data-tag="'+['Featured','New','Sale'][i%3]+'"><img src="'+img(600,450,'p'+i)+'" alt=""><div class="p-cat">'+['Featured','New','Sale'][i%3]+'</div><h4>'+p[0]+'</h4><div class="price">$'+p[1]+'.00 '+(i%3===2?'<s>$'+(p[1]+20)+'.00</s>':'')+'</div><button class="demo-btn small add-cart">Add to cart</button></div>'}).join('')+
+ products.map(function(p,i){return '<div class="product" data-tag="'+['Featured','New','Sale'][i%3]+'"><img loading="lazy" src="'+img(600,450,'p'+i)+'" alt=""><div class="p-cat">'+['Featured','New','Sale'][i%3]+'</div><h4>'+p[0]+'</h4><div class="price">$'+p[1]+'.00 '+(i%3===2?'<s>$'+(p[1]+20)+'.00</s>':'')+'</div><button class="demo-btn small add-cart">Add to cart</button></div>'}).join('')+
  '</div></section>'+
  '<section class="demo-panel" data-panel="About" hidden><h3>About '+esc(brand)+'</h3><img class="wide" src="'+img(1200,500,'about')+'" alt=""><p>'+esc(a.details)+'</p></section>'+
  '<section class="demo-panel" data-panel="Contact" hidden><h3>Contact us</h3><p>Questions about an order, sizing or delivery? Message us and a human replies.</p><input placeholder="Your email"><textarea placeholder="How can we help?"></textarea><button class="demo-btn" id="contact-send">Send message</button></section>'+
@@ -32,9 +32,9 @@ if(cat==='Stores'||cat==='Websites'){
 }else if(cat==='Design'){
  demo='<div class="brand-board" style="--acc:'+P[0]+';--dark:'+P[1]+';--bg:'+P[2]+'">'+
  '<div class="bb-main"><div class="logo-mark">'+initials+'</div><h2>'+esc(brand)+'</h2><p>'+esc(a.headline)+'</p><div class="swatches">'+P.map(function(c){return '<button class="sw" style="background:'+c+'" data-copy="'+c+'" title="Copy '+c+'"><span>'+c+'</span></button>'}).join('')+'</div></div>'+
- '<div class="bb-grid"><div class="poster"><img src="'+img(700,900,'poster')+'" alt=""><div class="poster-text"><b>'+esc(a.headline)+'</b><span>'+esc(brand)+'</span></div></div>'+
+ '<div class="bb-grid"><div class="poster"><img loading="lazy" src="'+img(700,900,'poster')+'" alt=""><div class="poster-text"><b>'+esc(a.headline)+'</b><span>'+esc(brand)+'</span></div></div>'+
  '<div class="bb-side"><div class="biz-card"><div class="logo-mark small">'+initials+'</div><b>'+esc(brand)+'</b><span>'+esc(svc)+'</span><span>hello@'+slug+'.com</span></div>'+
- '<div class="social-post"><img src="'+img(700,700,'post')+'" alt=""><b>'+esc(a.title)+'</b><p>'+esc(a.excerpt)+'</p></div></div></div></div>';
+ '<div class="social-post"><img loading="lazy" src="'+img(700,700,'post')+'" alt=""><b>'+esc(a.title)+'</b><p>'+esc(a.excerpt)+'</p></div></div></div></div>';
 }else if(cat==='Writing'){
  demo='<div class="reader"><div class="reader-progress"><span id="read-bar"></span></div><div class="kicker">'+esc(svc)+' · '+esc(a.client)+'</div><h2>'+esc(a.headline)+'</h2><div class="byline">By ShawDrafts · Concept sample · 4 min read</div><img class="wide" src="'+img(1200,600,'article')+'" alt="">'+
  '<div class="toc"><b>In this piece</b><a href="#sec1">The opening</a><a href="#sec2">Why it works</a><a href="#sec3">The takeaway</a></div>'+

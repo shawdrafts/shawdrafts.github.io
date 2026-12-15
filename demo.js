@@ -50,19 +50,43 @@ if(cat==='Stores'||cat==='Websites'){
  '<div class="bb-main"><div class="logo-mark">'+initials+'</div><h2>'+esc(brand)+'</h2><p>'+esc(a.headline)+'</p><div class="swatches">'+P.map(function(c){return '<button class="sw" style="background:'+c+'" data-copy="'+c+'" title="Copy '+c+'"><span>'+c+'</span></button>'}).join('')+'</div></div></div>';
 
 }else if(cat==='Writing'){
- demo='<div class="reader"><div class="reader-progress"><span id="read-bar"></span></div><div class="kicker">'+esc(svc)+' · '+esc(a.client)+'</div><h2>'+esc(a.headline)+'</h2><div class="byline">By ShawDrafts · Concept sample · 4 min read</div><img class="wide" src="'+img(1200,600,'article')+'" alt="">'+
+ var wh='';
+ if(slug.indexOf('resume')>-1){wh='<div class="cv-mock"><aside><div class="logo-mark small">'+initials+'</div><b>'+esc(brand)+'</b><span>Skills</span><i>Communication</i><i>Problem solving</i><i>Teamwork</i></aside><div><h3>'+esc(a.headline)+'</h3><span class="cv-sec">Experience</span><p>'+esc(a.excerpt)+'</p><span class="cv-sec">Education</span><p>Qualification · Year</p><span class="cv-sec">Achievements</span><p>Measurable result, stated honestly.</p></div></div>';}
+ else if(slug.indexOf('email-sequence')>-1){wh='<div class="inbox-mock">'+[['Day 1','Welcome — start here'],['Day 3','The mistake most people make'],['Day 5','Your next step']].map(function(r){return '<div><b>'+esc(brand)+'</b><span>'+r[0]+'</span><p>'+r[1]+'</p></div>'}).join('')+'</div>';}
+ else if(slug.indexOf('subject')>-1){wh='<div class="inbox-mock">'+[a.headline,'Quick question, '+brand+'?','Your checklist is inside'].map(function(s){return '<div><b>'+esc(brand)+'</b><p><strong>'+esc(s)+'</strong></p></div>'}).join('')+'</div>';}
+ else if(slug.indexOf('caption')>-1){wh='<div class="ig-post"><img loading="lazy" src="'+img(900,900,'cap')+'" alt=""><div><b>'+esc(brand)+'</b><span>'+esc(a.headline)+' #smallbusiness #marketing</span></div></div>';}
+ else if(slug.indexOf('product-desc')>-1){wh='<div class="product-page"><img loading="lazy" src="'+img(800,800,'prod')+'" alt=""><div><h3>'+esc(a.headline)+'</h3><b class="price">$29.00</b><p>'+esc(a.excerpt)+'</p><button class="demo-btn">Add to cart</button></div></div>';}
+ else if(slug.indexOf('faq')>-1){wh='<div class="faq-mock">'+[['How long does it take?','Clear timeline before we start.'],['What do you need from me?','Your goals, brand and access.'],['How do revisions work?','Included rounds, stated upfront.']].map(function(r){return '<details><summary>'+r[0]+'</summary><p>'+r[1]+'</p></details>'}).join('')+'</div>';}
+ else if(slug.indexOf('ad-copy')>-1){wh='<div class="ad-mock"><span>Sponsored</span><b>'+esc(brand)+'</b><h3>'+esc(a.headline)+'</h3><p>'+esc(a.excerpt)+'</p><button class="demo-btn">Learn more</button></div>';}
+ else if(slug.indexOf('video-script')>-1){wh='<div class="phone-mock"><b>0:00 Hook</b><p>'+esc(a.headline)+'</p><b>0:05 Value</b><p>'+esc(a.excerpt)+'</p><b>0:25 CTA</b><p>Follow for part two.</p></div>';}
+ else if(slug.indexOf('landing')>-1||slug.indexOf('about')>-1){wh='<div class="landing-mock"><span>'+esc(brand)+'</span><h3>'+esc(a.headline)+'</h3><p>'+esc(a.excerpt)+'</p><button class="demo-btn">Get started</button></div>';}
+ demo=wh+'<div class="reader"><div class="reader-progress"><span id="read-bar"></span></div><div class="kicker">'+esc(svc)+' · '+esc(a.client)+'</div><h2>'+esc(a.headline)+'</h2><div class="byline">By ShawDrafts · Concept sample · 4 min read</div><img class="wide" src="'+img(1200,600,'article')+'" alt="">'+
  '<div class="toc"><b>In this piece</b><a href="#sec1">The opening</a><a href="#sec2">Why it works</a><a href="#sec3">The takeaway</a></div>'+
  '<h3 id="sec1">The opening</h3><p class="lead">'+esc(a.excerpt)+'</p><h3 id="sec2">Why it works</h3><p>'+esc(a.details)+'</p><h3 id="sec3">The takeaway</h3><p>Good writing earns the next click: a clear promise, proof in plain language, and one obvious next step for the reader.</p>'+
  '<button class="demo-btn" onclick="window.print()">Save / print this sample</button></div>';
 }else if(cat==='Marketing'){
+ var mh='';
+ if(slug.indexOf('keyword')>-1){mh='<div class="kw-table"><div><b>Keyword</b><b>Intent</b><b>Difficulty</b></div>'+[['best option near me','Buy','Medium'],['how to choose','Learn','Low'],['price guide 2026','Compare','Medium']].map(function(r){return '<div><span>'+r[0]+'</span><span>'+r[1]+'</span><span>'+r[2]+'</span></div>'}).join('')+'</div>';}
+ else if(slug.indexOf('calendar')>-1){mh='<div class="cal-grid">'+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(function(d,i){return '<div><b>'+d+'</b><span>'+['Reel','Carousel','Story','Live','Post','UGC','Rest'][i]+'</span></div>'}).join('')+'</div>';}
+ else if(slug.indexOf('business-profile')>-1){mh='<div class="gbp-mock"><img loading="lazy" src="'+img(900,500,'gbp')+'" alt=""><h3>'+esc(brand)+'</h3><span>★★★★★ · Open now</span><p>'+esc(a.headline)+'</p><button class="demo-btn small">Call</button> <button class="demo-btn small">Directions</button></div>';}
+ else if(slug.indexOf('tiktok')>-1){mh='<div class="phone-mock tall"><img loading="lazy" src="'+img(600,1000,'tt')+'" alt=""><b>'+esc(a.headline)+'</b><span>@'+slug+'</span></div>';}
+ else if(slug.indexOf('profile')>-1){mh='<div class="profile-mock"><div class="logo-mark">'+initials+'</div><h3>'+esc(brand)+'</h3><p>'+esc(a.headline)+'</p><span>Posts · Followers · Following</span></div>';}
+ else if(slug.indexOf('seo-mini')>-1){mh='<div class="score-mock"><b>72</b><span>SEO health score</span><p>Titles ✓ · Speed ⚠ · Internal links ⚠</p></div>';}
+ else if(slug.indexOf('roadmap')>-1||slug.indexOf('strategy')>-1){mh='<div class="roadmap">'+['Month 1: Foundation','Month 2: Content engine','Month 3: Optimise winners'].map(function(s){return '<div>'+s+'</div>'}).join('')+'</div>';}
  var bars=[42,58,51,72,66,88];
- demo='<div class="dash" style="--acc:'+P[0]+'"><div class="dash-head"><b>'+esc(brand)+' — Campaign Dashboard</b><span>Concept sample</span></div><h2>'+esc(a.headline)+'</h2>'+
+ demo=mh+'<div class="dash" style="--acc:'+P[0]+'"><div class="dash-head"><b>'+esc(brand)+' — Campaign Dashboard</b><span>Concept sample</span></div><h2>'+esc(a.headline)+'</h2>'+
  '<div class="dash-cards">'+[['Reach','12,480'],['Clicks','936'],['Leads','74'],['Cost / lead','$8.20']].map(function(c){return '<div><span>'+c[0]+'</span><b>'+c[1]+'</b></div>'}).join('')+'</div>'+
  '<div class="chart">'+bars.map(function(b,i){return '<div class="bar-wrap"><div class="bar" style="height:'+b+'%"></div><span>W'+(i+1)+'</span></div>'}).join('')+'</div>'+
  '<p>'+esc(a.excerpt)+'</p><h3>Action checklist</h3>'+['Fix tracking before spending','Match ad copy to landing page','Review search terms weekly','Scale winners slowly'].map(function(t){return '<label class="check"><input type="checkbox"> '+t+'</label>'}).join('')+'</div>';
 }else{
+ var th='';
+ if(slug.indexOf('spreadsheet')>-1||slug.indexOf('csv')>-1){th='<div class="sheet-mock">'+[['Name','City','Amount'],['Ayesha','Lahore','12,500'],['Bilal','Karachi','8,200'],['Sara','Dubai','15,750']].map(function(r,i){return '<div class="'+(i===0?'head':'')+'">'+r.map(function(c){return '<span>'+c+'</span>'}).join('')+'</div>'}).join('')+'</div>';}
+ else if(slug.indexOf('pdf')>-1){th='<div class="doc-flow"><div>PDF document</div><span>→ extract →</span><div>Clean table / Excel</div></div>';}
+ else if(slug.indexOf('scraping')>-1){th='<div class="doc-flow"><div>Public web pages</div><span>→ collect →</span><div>Structured CSV</div></div>';}
+ else if(slug.indexOf('file')>-1){th='<div class="folder-mock">'+['Invoices/2026','Photos/Products','Contracts/Signed'].map(function(s){return '<div>📁 '+s+'</div>'}).join('')+'</div>';}
+ else{th='<div class="doc-flow"><div>Input files</div><span>→ script →</span><div>Clean output</div></div>';}
  var rows=[['Ayesha Khan','Lahore','12,500','Paid'],['Bilal Ahmed','Karachi','8,200','Paid'],['Chen Wei','Singapore','21,000','Pending'],['Sara Iqbal','Dubai','15,750','Paid'],['Omar Farouk','Cairo','9,400','Pending']];
- demo='<div class="sandbox" style="--acc:'+P[0]+'"><div class="dash-head"><b>'+esc(brand)+' — Data Workspace</b><span>Concept sample</span></div><h2>'+esc(a.headline)+'</h2><p>'+esc(a.excerpt)+'</p>'+
+ demo=th+'<div class="sandbox" style="--acc:'+P[0]+'"><div class="dash-head"><b>'+esc(brand)+' — Data Workspace</b><span>Concept sample</span></div><h2>'+esc(a.headline)+'</h2><p>'+esc(a.excerpt)+'</p>'+
  '<input id="tbl-search" placeholder="Search the table…"><table id="data-table"><thead><tr><th data-sort="0">Name ↕</th><th data-sort="1">City ↕</th><th data-sort="2">Amount ↕</th><th>Status</th></tr></thead><tbody>'+
  rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td><span class="pill">'+r[3]+'</span></td></tr>'}).join('')+'</tbody></table>'+
  '<pre class="code"># ShawDrafts automation concept\nclean_data("input.csv")  # dedupe, trim, fix formats\nsave_report("output.xlsx")</pre>'+
@@ -74,7 +98,7 @@ var next=n<5?'<a class="btn btn-outline" href="/demo/?service='+slug+'&sample='+
 document.getElementById('demo-root').innerHTML=
 '<div class="context-bar"><a href="/samples/'+slug+'/">← All '+esc(svc)+' samples</a><span>Live concept sample '+n+' of 5 · '+esc(cat)+'</span><a href="/services/">All services</a></div>'+
 '<h1 class="section-title" style="margin-top:1.2rem">'+esc(a.title)+'</h1><p style="color:var(--dim)">'+esc(a.client)+' · Click everything below — navigation, products, buttons and tabs all work.</p>'+
-'<div class="device-frame"><div class="browser-bar"><span></span><span></span><span></span><div class="url-bar">shawdrafts.github.io/demo/'+slug+'/'+n+'</div></div>'+demo+'</div>'+
+((cat==='Websites'||cat==='Stores')?'<div class="device-frame"><div class="browser-bar"><span></span><span></span><span></span><div class="url-bar">'+slug+'.com</div></div>'+demo+'</div>':'<div class="sample-stage">'+demo+'</div>')+
 '<section class="specs"><h2>Full Details — Header, Pages, Footer & Functions</h2>'+
 '<div class="meta-grid"><div><b>Header</b>Brand mark, clear navigation and one primary action, visible on every view.</div><div><b>Pages / sections</b>'+(cat==='Stores'||cat==='Websites'?'Home, Products, About, Contact and Cart — all clickable above.':'Main visual, supporting sections and call to action, arranged for scanning.')+'</div><div><b>Footer</b>Brand, quick links and trust information closing every view.</div><div><b>Functions</b>Working buttons, tabs/filters and feedback on every action — try them.</div></div>'+
 '<h3>Design & structure explained</h3><p>'+esc(a.details)+'</p>'+

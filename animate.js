@@ -150,3 +150,30 @@ document.addEventListener('DOMContentLoaded', () => {
     if (p) p.prepend(a);
   });
 });
+
+// Samples gallery transform: picture cards first, text articles hidden
+document.addEventListener('DOMContentLoaded', () => {
+  const m = location.pathname.match(/^\/samples\/([^/]+)\//);
+  if (!m) return;
+  const slug = m[1];
+  const s = document.createElement('script');
+  s.src = '/samples-data.js';
+  s.onload = () => {
+    const arr = (window.SD_SAMPLES || {})[slug] || [];
+    if (!arr.length) return;
+    document.querySelectorAll('article.sample').forEach(a => a.style.display = 'none');
+    const main = document.querySelector('main');
+    const gal = document.createElement('div');
+    gal.innerHTML = '<div class="work-grid">' + arr.map((a, i) =>
+      '<a href="/demo/?service=' + slug + '&sample=' + (i + 1) + '" style="text-decoration:none;color:inherit">' +
+      '<div class="work-card" style="padding:0;overflow:hidden">' +
+      '<img src="https://picsum.photos/seed/' + slug + (i + 1) + 'hero/800/500" alt="" style="width:100%;height:210px;object-fit:cover;display:block">' +
+      '<div style="padding:1.3rem"><div class="tag">Live Demo ' + (i + 1) + '</div><h3>' + a.title + '</h3>' +
+      '<p>' + a.client + '</p><p><b>' + a.headline + '</b></p>' +
+      '<span class="btn">Open live sample →</span></div></div></a>').join('') + '</div>' +
+      '<p style="color:var(--dim);margin-top:1.4rem">Har sample khulta hai apne alag page par — navigation, buttons, products, sab clickable. Neeche details bhi milengi: header, pages, footer, functions.</p>';
+    const first = document.querySelector('article.sample');
+    if (first) main.insertBefore(gal, first); else main.appendChild(gal);
+  };
+  document.body.appendChild(s);
+});

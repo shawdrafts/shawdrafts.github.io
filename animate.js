@@ -164,13 +164,20 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('article.sample').forEach(a => a.style.display = 'none');
     const main = document.querySelector('main');
     const gal = document.createElement('div');
-    gal.innerHTML = '<div class="work-grid">' + arr.map((a, i) =>
-      '<a href="/demo/?service=' + slug + '&sample=' + (i + 1) + '" style="text-decoration:none;color:inherit">' +
+    const cat = arr[0].category;
+    const svcOrder = Object.keys(window.SD_SAMPLES).filter(k => window.SD_SAMPLES[k][0].category === cat)
+      .sort((x, y) => window.SD_SAMPLES[x][0].service.localeCompare(window.SD_SAMPLES[y][0].service));
+    const sIdx = svcOrder.indexOf(slug), rows = Math.ceil(svcOrder.length * 5 / 5);
+    const sheet = '/images/samples-' + cat.toLowerCase().replace(/[^a-z]+/g, '-') + '.jpg';
+    gal.innerHTML = '<div class="work-grid">' + arr.map((a, i) => {
+      const tile = sIdx * 5 + i, col = tile % 5, row = Math.floor(tile / 5);
+      const pos = (col / 4 * 100) + '% ' + (rows > 1 ? row / (rows - 1) * 100 : 0) + '%';
+      return '<a href="/demo/?service=' + slug + '&sample=' + (i + 1) + '" style="text-decoration:none;color:inherit">' +
       '<div class="work-card" style="padding:0;overflow:hidden">' +
-      '<img src="https://picsum.photos/seed/' + slug + (i + 1) + 'hero/800/500" alt="" style="width:100%;height:210px;object-fit:cover;display:block">' +
+      '<div role="img" aria-label="' + a.title + ' sample picture" style="width:100%;height:210px;background-image:url(' + sheet + ');background-size:500% ' + (rows * 100) + '%;background-position:' + pos + '"></div>' +
       '<div style="padding:1.3rem"><div class="tag">Live Demo ' + (i + 1) + '</div><h3>' + a.title + '</h3>' +
       '<p>' + a.client + '</p><p><b>' + a.headline + '</b></p>' +
-      '<span class="btn">Open live sample →</span></div></div></a>').join('') + '</div>' +
+      '<span class="btn">Open live sample →</span></div></div></a>';}).join('') + '</div>' +
       '<p style="color:var(--dim);margin-top:1.4rem">Har sample khulta hai apne alag page par — navigation, buttons, products, sab clickable. Neeche details bhi milengi: header, pages, footer, functions.</p>';
     const first = document.querySelector('article.sample');
     if (first) main.insertBefore(gal, first); else main.appendChild(gal);

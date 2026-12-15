@@ -411,3 +411,47 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
 nav a.nav-cta{background:#0E9F6E;color:#fff!important;border-radius:50px;padding:.55rem 1.1rem;font-weight:800}
 nav a.nav-cta::after{display:none}
 @media(max-width:640px){#sd-quote-btn{padding:.65rem 1rem;font-size:.9rem;left:12px;bottom:12px}}
+.demo-cap{color:var(--dim);font-size:.9rem;margin:.6rem 0 1.2rem}
+.yt-banner{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/6;background:var(--dark)}
+.yt-banner img{width:100%;height:100%;object-fit:cover;opacity:.75}
+.yt-safe{position:absolute;inset:12% 22%;border:2px dashed rgba(255,255,255,.7);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:.5rem}
+.yt-safe b{font-size:clamp(1.2rem,4vw,2.2rem)} .yt-safe em{opacity:.85}
+.yt-thumb{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/9}
+.yt-thumb img{width:100%;height:100%;object-fit:cover}
+.yt-thumb b{position:absolute;left:5%;bottom:14%;color:#fff;font-size:clamp(1.6rem,6vw,3.2rem);text-transform:uppercase;text-shadow:0 3px 0 #000;max-width:80%}
+.yt-thumb span{position:absolute;left:5%;bottom:5%;background:var(--acc);color:#fff;padding:.2rem .7rem;border-radius:99px;font-weight:700}
+.card-pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.biz-card.big{aspect-ratio:1.75;display:flex;flex-direction:column;justify-content:center;gap:.3rem;padding:1.2rem}
+.cert-mock{border:6px double var(--acc);border-radius:8px;padding:2.2rem;text-align:center;background:#fffdf5;color:#222}
+.cert-mock span{letter-spacing:.25em;text-transform:uppercase;font-size:.8rem}
+.cert-mock h3{font-size:1.7rem;margin:.6rem 0}.cert-mock b{font-size:1.4rem}
+.cert-row{display:flex;justify-content:space-between;align-items:center;margin-top:1.6rem}
+.seal{background:var(--acc);color:#fff;border-radius:50%;width:56px;height:56px;display:grid;place-items:center;font-weight:800}
+.ig-post{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:1;max-width:520px;margin:auto}
+.ig-post img{width:100%;height:100%;object-fit:cover}
+.ig-post div{position:absolute;left:0;right:0;bottom:0;padding:1.2rem;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.ig-post b{font-size:1.6rem;display:block}
+.logo-vars{display:grid;gap:1rem;justify-items:center;padding:1rem}
+.logo-mark.xl{width:120px;height:120px;font-size:2.6rem}
+.logo-var{display:flex;gap:.8rem;align-items:center;padding:.8rem 1.4rem;border-radius:12px;background:#fff}
+.logo-var.dark{background:var(--dark);color:#fff}.logo-mark.mono{background:#222}
+.menu-mock{background:#fff;border-radius:16px;padding:1.6rem;color:#222}
+.menu-mock div{display:flex;align-items:baseline;gap:.6rem;margin:.7rem 0}
+.menu-mock i{flex:1;border-bottom:2px dotted #bbb}
+.slide-mock{background:var(--dark);color:#fff;border-radius:16px;aspect-ratio:16/9;display:flex;flex-direction:column;justify-content:center;padding:2rem}
+.slide-mock h3{font-size:clamp(1.5rem,5vw,2.6rem)}
+.info-mock{background:#fff;border-radius:16px;padding:1.6rem;color:#222}
+.info-bar{background:#e7ebf2;border-radius:99px;height:18px;margin:.3rem 0 1rem}
+.info-bar i{display:block;height:100%;background:var(--acc);border-radius:99px}
+.invite-mock{border:3px solid var(--acc);border-radius:16px;padding:2.4rem;text-align:center;background:#fffdf7;color:#222}
+.poster.wide{max-width:480px;margin:auto}
+@media(max-width:640px){.card-pair{grid-template-columns:1fr}.yt-safe{inset:8% 10%}}
+.ebook-mock{position:relative;max-width:380px;margin:auto;border-radius:8px 18px 18px 8px;overflow:hidden;aspect-ratio:7/10;box-shadow:12px 16px 32px rgba(0,0,0,.25)}
+.ebook-mock img{width:100%;height:100%;object-fit:cover}
+.ebook-mock div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:1.4rem;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.8))}
+.ebook-mock b{font-size:1.8rem}
+.canva-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.ig-mini{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:1}
+.ig-mini img{width:100%;height:100%;object-fit:cover}
+.ig-mini b{position:absolute;left:.8rem;right:.8rem;bottom:2rem;color:#fff;text-shadow:0 2px 8px #000}
+.ig-mini span{position:absolute;left:.8rem;bottom:.7rem;background:var(--acc);color:#fff;padding:.1rem .6rem;border-radius:99px;font-size:.8rem}

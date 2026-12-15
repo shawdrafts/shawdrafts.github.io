@@ -61,3 +61,51 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+
+// Animation pack (Gemini round 4): progress bar, back-to-top, quick-quote, active nav
+document.addEventListener('DOMContentLoaded', () => {
+  const bar = document.createElement('div'); bar.id = 'sd-progress'; document.body.appendChild(bar);
+  const top = document.createElement('button'); top.id = 'sd-top'; top.textContent = '↑'; top.setAttribute('aria-label','Back to top');
+  top.onclick = () => window.scrollTo({top:0, behavior:'smooth'}); document.body.appendChild(top);
+  const header = document.querySelector('header');
+  function onScroll(){
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+    top.classList.toggle('sd-show', h.scrollTop > 600);
+    if (header) header.classList.toggle('sd-scrolled', h.scrollTop > 10);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // Reveal section titles and finder boxes too
+  const extra = document.querySelectorAll('.section-title, .finder-box, .subscribe-box');
+  const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io2.unobserve(e.target); } }), {threshold:.12});
+  extra.forEach(el => { el.classList.add('reveal'); io2.observe(el); });
+
+  // Active nav link
+  document.querySelectorAll('nav a').forEach(a => {
+    try { if (new URL(a.href).pathname === location.pathname) a.classList.add('sd-active'); } catch(e) {}
+  });
+
+  // Quick-quote floating button + modal -> WhatsApp prefill
+  const qb = document.createElement('button'); qb.id = 'sd-quote-btn'; qb.textContent = 'Get a Quick Quote';
+  document.body.appendChild(qb);
+  const modal = document.createElement('div'); modal.id = 'sd-quote-modal';
+  modal.innerHTML = '<div class="sd-quote-card"><button class="sd-quote-close" aria-label="Close">×</button>' +
+    '<h3>Get a Quick Quote</h3><p>Pick a service, add one line about your project, and continue on WhatsApp. No obligation.</p>' +
+    '<select id="sd-q-service"><option>SEO blog writing</option><option>Instagram posts & carousels</option><option>Logo design</option>' +
+    '<option>YouTube thumbnails</option><option>Shopify store</option><option>WordPress website</option><option>Google Ads audit / setup</option>' +
+    '<option>Email marketing</option><option>Python / data automation</option><option>Other</option></select>' +
+    '<input id="sd-q-detail" type="text" placeholder="One line about your project (optional)">' +
+    '<button class="btn" id="sd-q-send" style="width:100%">Continue on WhatsApp</button></div>';
+  document.body.appendChild(modal);
+  qb.onclick = () => modal.classList.add('sd-open');
+  modal.addEventListener('click', e => { if (e.target === modal || e.target.classList.contains('sd-quote-close')) modal.classList.remove('sd-open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') modal.classList.remove('sd-open'); });
+  modal.querySelector('#sd-q-send').onclick = () => {
+    const s = modal.querySelector('#sd-q-service').value;
+    const d = modal.querySelector('#sd-q-detail').value.trim();
+    const msg = 'Hi ShawDrafts! I need a quick quote for: ' + s + (d ? '. ' + d : '. Please share next steps.');
+    window.open('https://wa.me/923284411298?text=' + encodeURIComponent(msg), '_blank');
+  };
+});

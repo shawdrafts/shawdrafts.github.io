@@ -367,3 +367,39 @@ footer a:hover { color: #34D399; }
 .finder-result strong{color:var(--white);font-size:1.1rem}
 .finder-actions{display:flex;gap:.8rem;flex-wrap:wrap}
 @media(max-width:640px){.finder-grid{grid-template-columns:1fr}.finder-box{padding:1.4rem 1.1rem}}
+
+/* Animation pack (Gemini round 4, Dec 2026) */
+html{scroll-behavior:smooth}
+#sd-progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,#0E9F6E,#E85D3F);z-index:9999;transition:width .1s linear}
+header{transition:box-shadow .3s ease}
+header.sd-scrolled{box-shadow:0 10px 30px rgba(20,23,31,.18)}
+nav a{position:relative}
+nav a::after{content:'';position:absolute;left:0;bottom:-6px;height:2px;width:0;background:#34D399;transition:width .3s ease}
+nav a:hover::after,nav a.sd-active::after{width:100%}
+.reveal{opacity:0;transform:translateY(26px)}
+.reveal.visible{animation:sdReveal .7s ease forwards}
+@keyframes sdReveal{to{opacity:1;transform:none}}
+.post-card img,.work-card img{transition:transform .5s ease}
+.post-card:hover img{transform:scale(1.06)}
+.btn{transition:transform .25s ease,box-shadow .25s ease}
+.btn:active{transform:scale(.97)}
+#sd-top{position:fixed;right:18px;bottom:92px;width:46px;height:46px;border-radius:50%;border:0;background:#12151C;color:#fff;font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s ease,transform .3s ease;z-index:9998;box-shadow:0 10px 26px rgba(20,23,31,.3)}
+#sd-top.sd-show{opacity:1;pointer-events:auto}
+#sd-top:hover{transform:translateY(-3px)}
+#sd-quote-btn{position:fixed;left:18px;bottom:18px;z-index:9998;border:0;border-radius:50px;padding:.85rem 1.4rem;background:linear-gradient(135deg,#0E9F6E,#0b7a55);color:#fff;font-weight:800;cursor:pointer;box-shadow:0 12px 30px rgba(14,159,110,.4);animation:sdFloat 3s ease-in-out infinite}
+@keyframes sdFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+#sd-quote-modal{position:fixed;inset:0;background:rgba(10,12,18,.62);display:none;align-items:center;justify-content:center;z-index:10000;padding:1rem}
+#sd-quote-modal.sd-open{display:flex}
+.sd-quote-card{background:#fff;color:#14171F;border-radius:20px;max-width:440px;width:100%;padding:1.8rem;animation:sdPop .35s ease}
+@keyframes sdPop{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.sd-quote-card h3{margin-bottom:.5rem}
+.sd-quote-card p{color:#555D70;margin-bottom:1rem}
+.sd-quote-card select,.sd-quote-card input{width:100%;padding:.85rem 1rem;border-radius:12px;border:1px solid rgba(20,23,31,.18);margin-bottom:.9rem;font-size:1rem;background:#fff;color:#14171F}
+.sd-quote-close{float:right;border:0;background:none;font-size:1.4rem;cursor:pointer;color:#555D70}
+.sd-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#22c55e;margin-right:.45rem;animation:sdPulseDot 1.8s ease-in-out infinite}
+@keyframes sdPulseDot{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.5)}50%{box-shadow:0 0 0 7px rgba(34,197,94,0)}}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.finder-box{transition:box-shadow .3s ease}
+.finder-box:hover{box-shadow:0 18px 42px rgba(20,23,31,.12)}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #0E9F6E;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}

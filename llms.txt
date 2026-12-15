@@ -2,6 +2,8 @@
 
 > ShawDrafts is the freelance practice of Syed Haider Ali Shah Bukhari, based in Burewala, Punjab, Pakistan, serving clients worldwide. Services: SEO blog and article writing, Canva design, Instagram posts and carousels, logo design, WordPress websites, Shopify stores, Google Ads setup and Python automation scripts. 59+ professional certifications (HubSpot, Google, Canva, Coursera, Meta, TikTok). Fiverr gigs start at $10.
 
+Also available by custom quote: Google Ads audits, email marketing setup, SEO mini-audits, social content calendars, YouTube thumbnails, brand identity kits, resumes and business cards, Canva template packs, CSV/data automation with Python, and landing page copy.
+
 ## Services
 - [Fiverr gigs and packages](https://shawdrafts.github.io/gigs/): SEO writing, Instagram design and logo design packages ($10/$25/$45), portfolio of websites and stores built.
 - [Shopify store service](https://shawdrafts.github.io/shopify/): Shopify store design and setup, custom quote via WhatsApp or Fiverr.

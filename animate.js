@@ -110,3 +110,29 @@ document.addEventListener('DOMContentLoaded', () => {
     window.open('https://wa.me/923284411298?text=' + encodeURIComponent(msg), '_blank');
   };
 });
+
+// Greeting by Pakistan time + logo easter egg
+document.addEventListener('DOMContentLoaded', () => {
+  const heroP = document.querySelector('.hero p');
+  if (heroP && !document.getElementById('sd-greeting')) {
+    const hour = new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Karachi'})).getHours();
+    const g = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+    const s = document.createElement('div'); s.id='sd-greeting';
+    s.style.cssText='font-family:JetBrains Mono,monospace;color:#0E9F6E;font-weight:700;margin-bottom:.6rem';
+    s.textContent = g + ' from Pakistan — ShawDrafts is online.';
+    heroP.parentNode.insertBefore(s, heroP);
+  }
+  let taps = 0;
+  const logo = document.querySelector('.brand-logo');
+  if (logo) logo.addEventListener('click', e => {
+    taps++;
+    if (taps >= 5) { taps = 0; e.preventDefault();
+      for (let i=0;i<40;i++){ const c=document.createElement('div');
+        c.style.cssText='position:fixed;top:-10px;left:'+(Math.random()*100)+'vw;width:9px;height:14px;z-index:10001;pointer-events:none;background:'+['#0E9F6E','#E85D3F','#00d4ff','#8b5cf6'][i%4]+';transform:rotate('+(Math.random()*360)+'deg);transition:all 1.6s ease-in';
+        document.body.appendChild(c);
+        requestAnimationFrame(()=>{c.style.top='105vh';c.style.opacity='0'});
+        setTimeout(()=>c.remove(),1800);
+      }
+    }
+  });
+});

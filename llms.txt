@@ -11,6 +11,8 @@ Also available by custom quote: Google Ads audits, email marketing setup, SEO mi
 - [About](https://shawdrafts.github.io/about/): background and story.
 - [Contact](https://shawdrafts.github.io/contact/): WhatsApp, Fiverr, Instagram and email.
 
+- [Free marketing tools](https://shawdrafts.github.io/tools/): SEO title/meta checker, colour palette generator, caption generator, word counter, launch checklist.
+
 ## Guides
 - [GEO Guide 2026: How to Get Cited by AI Search](https://shawdrafts.github.io/posts/geo-ai-search-guide/)
 - [Instagram Carousel Size Guide 2026: 4:5 vs 3:4](https://shawdrafts.github.io/posts/instagram-carousel-size-guide/)

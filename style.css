@@ -407,3 +407,6 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
 .sd-trustbar{background:#12151C;color:#D7DDF0;text-align:center;padding:.8rem 1rem;font-size:.92rem;letter-spacing:.3px}
 .sd-trustbar b{color:#34D399}
 @media(max-width:640px){body{padding-bottom:84px}#sd-top{display:none!important}.sd-quote-card{max-height:90vh;overflow:auto}}
+
+nav a.nav-cta{background:#0E9F6E;color:#fff!important;border-radius:50px;padding:.55rem 1.1rem;font-weight:800}
+nav a.nav-cta::after{display:none}

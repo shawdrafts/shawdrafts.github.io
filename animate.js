@@ -1,7 +1,9 @@
 // ShawDrafts live animations: reveal, typing rotator, counters, marquee, card tilt
+// Accessibility (2026-12-18 daily loop): honour prefers-reduced-motion — show content immediately, no reveal/typing/tilt.
+const SD_REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.addEventListener('DOMContentLoaded', () => {
   const els = document.querySelectorAll('.post-card, .platform, .info-card, .gig, .testi, .stat, .work-card');
-  els.forEach(el => el.classList.add('reveal'));
+  if (SD_REDUCED) { els.forEach(el => el.classList.add('visible')); } else { els.forEach(el => el.classList.add('reveal')); }
   const io = new IntersectionObserver(entries => {
     entries.forEach((e, i) => {
       if (e.isIntersecting) {
@@ -80,7 +82,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Reveal section titles and finder boxes too
   const extra = document.querySelectorAll('.section-title, .finder-box, .subscribe-box');
   const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io2.unobserve(e.target); } }), {threshold:.12});
-  extra.forEach(el => { el.classList.add('reveal'); io2.observe(el); });
+  extra.forEach(el => { if (SD_REDUCED) { el.classList.add('visible'); } else { el.classList.add('reveal'); io2.observe(el); } });
 
   // Active nav link
   document.querySelectorAll('nav a').forEach(a => {

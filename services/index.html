@@ -21,7 +21,7 @@
 <header>
 <a class="brand" href="/"><img width="320" height="64" src="https://shawdrafts.github.io/images/logo.png" alt="ShawDrafts" class="brand-logo"></a>
 <button id="menu-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
-<nav><a href="/">Home</a><a href="/gigs/">Gigs</a><a href="/services/">Services</a><a href="/tools/">Free Tools</a><a href="/shopify/">Shopify</a><a href="/social/">Social</a><a href="/certs/">Certs</a><a href="/reviews/">Reviews</a><a href="/contact/">Contact</a><a href="/about/">About</a><a class="nav-cta" href="/contact/">Start a Project</a></nav>
+<nav><a href="/">Home</a><a href="/gigs/">Gigs</a><a href="/services/">Services</a><a href="/tools/">Free Tools</a><a href="/shopify/">Shopify</a><a href="/social/">Social</a><a href="/certs/">Certs</a><a href="/reviews/">Reviews</a><a href="/contact/">Contact</a><a href="/posts/">Blog</a><a href="/about/">About</a><a class="nav-cta" href="/contact/">Start a Project</a></nav>
 </header>
 <main class="wrap">
 <h1 class="section-title">Everything I Can Do For You</h1>
@@ -114,7 +114,7 @@
 document.getElementById("menu-toggle").onclick=function(){document.querySelector("nav").classList.toggle("open")};
 var cards=[].slice.call(document.querySelectorAll("#svc-grid .work-card")),filter="All",q="";
 function render(){var n=0;cards.forEach(function(c){var ok=(filter==="All"||c.dataset.cat===filter)&&c.dataset.name.indexOf(q)>-1;c.style.display=ok?"":"none";if(ok)n++;});
-document.getElementById("svc-count").textContent=n+" services shown";}
+document.getElementById("svc-count").textContent=n+(n===1?" service shown":" services shown");}
 document.querySelectorAll("#svc-filters button").forEach(function(b){b.onclick=function(){filter=b.dataset.filter;render();};});
 document.getElementById("svc-search").addEventListener("input",function(){q=this.value.trim().toLowerCase();render();});
 render();

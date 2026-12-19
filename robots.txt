@@ -2,3 +2,12 @@ User-agent: *
 Allow: /
 
 Sitemap: https://shawdrafts.github.io/sitemap.xml
+
+User-agent: GPTBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /

@@ -376,8 +376,8 @@ header.sd-scrolled{box-shadow:0 10px 30px rgba(20,23,31,.18)}
 nav a{position:relative}
 nav a::after{content:'';position:absolute;left:0;bottom:-6px;height:2px;width:0;background:#34D399;transition:width .3s ease}
 nav a:hover::after,nav a.sd-active::after{width:100%}
-.reveal{opacity:.25;transform:translateY(12px)}
-.reveal.visible{animation:sdReveal .45s ease forwards}
+.reveal{opacity:.6;transform:translateY(8px)}
+.reveal.visible{animation:sdReveal .35s ease forwards}
 @keyframes sdReveal{to{opacity:1;transform:none}}
 .post-card img,.work-card img{transition:transform .5s ease}
 .post-card:hover img{transform:scale(1.06)}

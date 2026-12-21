@@ -30,22 +30,10 @@ document.addEventListener('DOMContentLoaded', () => {
     })();
   }
 
-  // Animated counters
-  const nums = document.querySelectorAll('.num[data-count]');
-  const cio = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      cio.unobserve(e.target);
-      const target = +e.target.dataset.count, pre = e.target.dataset.prefix || '', suf = e.target.dataset.suffix || '';
-      const t0 = performance.now(), dur = 1300;
-      (function step(t) {
-        const p = Math.min((t - t0) / dur, 1), eased = 1 - Math.pow(1 - p, 3);
-        e.target.textContent = pre + Math.round(target * eased) + suf;
-        if (p < 1) requestAnimationFrame(step);
-      })(t0);
-    });
-  }, { threshold: 0.4 });
-  nums.forEach(n => cio.observe(n));
+  // Counters: static final values (2026-12-21 audit: counting through wrong values looked untrustworthy)
+  document.querySelectorAll('.num[data-count]').forEach(n => {
+    n.textContent = (n.dataset.prefix || '') + n.dataset.count + (n.dataset.suffix || '');
+  });
 
   // Marquee: duplicate content for a seamless loop
   const track = document.querySelector('.marquee-track');
@@ -187,15 +175,67 @@ document.addEventListener('DOMContentLoaded', () => {
   document.body.appendChild(s);
 });
 
-// Nav consistency: add Services/Samples where missing
+// Nav consistency: add Services/Samples/Blog/Work where missing (2026-12-21: Blog on 60 sample pages, Work orphan fix)
 document.addEventListener('DOMContentLoaded', () => {
   const nav = document.querySelector('nav'); if (!nav) return;
   const has = href => !!nav.querySelector('a[href="' + href + '"]');
-  const gigs = nav.querySelector('a[href="/gigs/"]');
-  [['/services/','Services'],['/samples/','Samples']].reverse().forEach(([href,label]) => {
-    if (!has(href)) { const a=document.createElement('a'); a.href=href; a.textContent=label;
-      if (gigs && gigs.nextSibling) nav.insertBefore(a, gigs.nextSibling); else nav.appendChild(a); }
-  });
+  const insertBefore = (href,label,beforeHref) => {
+    if (has(href)) return;
+    const a=document.createElement('a'); a.href=href; a.textContent=label;
+    const before=nav.querySelector('a[href="'+beforeHref+'"]');
+    if (before) nav.insertBefore(a, before); else nav.appendChild(a);
+  };
+  insertBefore('/services/','Services','/samples/');
+  insertBefore('/samples/','Samples','/tools/');
+  insertBefore('/work/','Work','/certs/');
+  insertBefore('/posts/','Blog','/about/');
+  // Footer: standard site links on every page (footers differed per page)
+  const fl=document.querySelector('footer .flinks');
+  if (fl) {
+    [['/','Home'],['/services/','Services'],['/samples/','Samples'],['/work/','Work'],['/posts/','Blog'],['/contact/','Contact']].reverse().forEach(([href,label])=>{
+      if (!fl.querySelector('a[href="'+href+'"]')) { const a=document.createElement('a'); a.href=href; a.textContent=label; fl.insertBefore(a, fl.firstChild); }
+    });
+  }
+});
+
+// Related Posts + share buttons on blog posts (2026-12-21, Gemini deferred item)
+document.addEventListener('DOMContentLoaded', () => {
+  const m = location.pathname.match(/^\/posts\/([^/]+)\//);
+  if (!m) return;
+  const posts = [
+    ['shopify-store-conversions-checklist','Is Your Shopify Store Set Up for Conversions?'],
+    ['minimalist-logo-brand-impact','How a Minimalist Logo Impacts Your Brand'],
+    ['instagram-feed-design-mistakes','3 Common Instagram Feed Design Mistakes'],
+    ['seo-titles-that-get-clicked','How to Write SEO Titles That Get Clicked'],
+    ['what-is-aeo','What Is AEO?'],
+    ['geo-ai-search-guide','GEO Guide 2026'],
+    ['shopify-speed-guide','Shopify Store Speed Guide'],
+    ['logo-design-checklist','Logo Design Checklist'],
+    ['instagram-carousel-size-guide','Instagram Carousel Size Guide'],
+    ['hire-seo-writer-checklist','Hire a Freelance SEO Writer Checklist'],
+    ['google-ads-audit-checklist','Google Ads Audit Checklist'],
+    ['followers-to-customers','Followers Into Customers'],
+    ['email-subject-lines','Email Subject Lines'],
+    ['inbound-marketing-101','Inbound Marketing 101'],
+    ['revenue-operations','Revenue Operations'],
+    ['ai-studios-review','How to Make Free AI Videos']
+  ];
+  const idx = posts.findIndex(p => p[0] === m[1]);
+  if (idx < 0) return;
+  const related = [1,2,3].map(i => posts[(idx+i) % posts.length]);
+  const url = encodeURIComponent(location.href);
+  const title = encodeURIComponent(document.title.replace(/ — ShawDrafts$/,''));
+  const box = document.createElement('div');
+  box.className = 'answer-box';
+  box.innerHTML = '<h2 style="margin-top:0">Related Posts</h2><ul>' +
+    related.map(p => '<li><a href="/posts/' + p[0] + '/">' + p[1] + '</a></li>').join('') + '</ul>' +
+    '<p style="margin-top:1rem"><strong>Share this post:</strong> ' +
+    '<a href="https://wa.me/?text=' + title + '%20' + url + '" target="_blank" rel="noopener">WhatsApp</a> · ' +
+    '<a href="https://twitter.com/intent/tweet?text=' + title + '&url=' + url + '" target="_blank" rel="noopener">X</a> · ' +
+    '<a href="https://www.facebook.com/sharer/sharer.php?u=' + url + '" target="_blank" rel="noopener">Facebook</a> · ' +
+    '<a href="https://www.linkedin.com/sharing/share-offsite/?url=' + url + '" target="_blank" rel="noopener">LinkedIn</a></p>';
+  const back = document.querySelector('p.back');
+  if (back) back.parentNode.insertBefore(box, back);
 });
 
 // No floating quote button on samples/demo (it covered sample buttons)

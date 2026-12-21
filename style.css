@@ -521,3 +521,8 @@ nav a.nav-cta::after{display:none}
 .product{box-shadow:0 10px 26px rgba(0,0,0,.10);border-radius:14px;overflow:hidden;background:#fff}
 .demo-hero img{border-radius:18px}
 .ai-sample{width:100%;border-radius:16px;margin-bottom:1.2rem;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+
+/* 2026-12-21 daily loop: hero must never start pale/invisible; platform grid; filter pill */
+.hero h1,.hero p,.hero .btn{animation:none;opacity:1}
+.platforms{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1.2rem}
+#svc-filters button.sd-on,.filter-btn.sd-on{background:#0E9F6E!important;color:#fff!important;border-color:#0E9F6E!important;font-weight:800}

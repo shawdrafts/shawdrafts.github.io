@@ -113,9 +113,12 @@
 <script>
 document.getElementById("menu-toggle").onclick=function(){document.querySelector("nav").classList.toggle("open")};
 var cards=[].slice.call(document.querySelectorAll("#svc-grid .work-card")),filter="All",q="";
-function render(){var n=0;cards.forEach(function(c){var ok=(filter==="All"||c.dataset.cat===filter)&&c.dataset.name.indexOf(q)>-1;c.style.display=ok?"":"none";if(ok)n++;});
-document.getElementById("svc-count").textContent=n+(n===1?" service shown":" services shown");}
-document.querySelectorAll("#svc-filters button").forEach(function(b){b.onclick=function(){filter=b.dataset.filter;render();};});
+function render(){var n=0;cards.forEach(function(c){var ok=(filter==="All"||c.dataset.cat===filter)&&(c.dataset.name+" "+c.textContent.toLowerCase()).indexOf(q)>-1;c.style.display=ok?"":"none";if(ok)n++;});
+document.getElementById("svc-count").textContent=n+(n===1?" service shown":" services shown");
+var nm=document.getElementById("svc-nomatch");if(!nm){nm=document.createElement("p");nm.id="svc-nomatch";nm.style.cssText="color:var(--dim);margin:1rem 0";document.getElementById("svc-count").after(nm);}
+nm.textContent=n===0?"No matches found. Try a different term — or message ShawDrafts and ask.":"";}
+document.querySelectorAll("#svc-filters button").forEach(function(b){b.onclick=function(){filter=b.dataset.filter;document.querySelectorAll("#svc-filters button").forEach(function(x){x.classList.toggle("sd-on",x===b);});render();};});
+var firstBtn=document.querySelector("#svc-filters button");if(firstBtn)firstBtn.classList.add("sd-on");
 document.getElementById("svc-search").addEventListener("input",function(){q=this.value.trim().toLowerCase();render();});
 render();
 </script>

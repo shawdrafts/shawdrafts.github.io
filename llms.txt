@@ -1,6 +1,6 @@
 # ShawDrafts
 
-> ShawDrafts is the freelance practice of Syed Haider Ali Shah Bukhari, based in Burewala, Punjab, Pakistan, serving clients worldwide. Services: SEO blog and article writing, Canva design, Instagram posts and carousels, logo design, WordPress websites, Shopify stores, Google Ads setup and Python automation scripts. 59+ professional certifications (HubSpot, Google, Canva, Coursera, Meta, TikTok). Fiverr gigs start at $10.
+> ShawDrafts is the freelance practice of Syed Haider Ali Shah Bukhari, based in Burewala, Punjab, Pakistan, serving clients worldwide. Services: SEO blog and article writing, Canva design, Instagram posts and carousels, logo design, WordPress websites, Shopify stores, Google Ads setup and Python automation scripts. 60+ professional certifications (HubSpot, Google, Canva, Coursera, Meta, TikTok). Fiverr gigs start at $10.
 
 Also available by custom quote: Google Ads audits, email marketing setup, SEO mini-audits, social content calendars, YouTube thumbnails, brand identity kits, resumes and business cards, Canva template packs, CSV/data automation with Python, and landing page copy.
 
@@ -10,7 +10,7 @@ Also available by custom quote: Google Ads audits, email marketing setup, SEO mi
 - [Fiverr gigs and packages](https://shawdrafts.github.io/gigs/): SEO writing, Instagram design and logo design packages ($10/$25/$45), portfolio of websites and stores built.
 - [Shopify store service](https://shawdrafts.github.io/shopify/): Shopify store design and setup, custom quote via WhatsApp or Fiverr.
 - [Hope Herbal Store](https://hopeherbalstore.github.io/): complete herbal store website built by ShawDrafts for Vehari, Pakistan — 13 products with galleries, cart and WhatsApp checkout.
-- [Certifications](https://shawdrafts.github.io/certs/): 59+ certificates by issuer.
+- [Certifications](https://shawdrafts.github.io/certs/): 60+ certificates by issuer.
 - [About](https://shawdrafts.github.io/about/): background and story.
 - [Contact](https://shawdrafts.github.io/contact/): WhatsApp, Fiverr, Instagram and email.
 

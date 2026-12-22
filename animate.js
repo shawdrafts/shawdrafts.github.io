@@ -203,26 +203,29 @@ document.addEventListener('DOMContentLoaded', () => {
   const m = location.pathname.match(/^\/posts\/([^/]+)\//);
   if (!m) return;
   const posts = [
-    ['shopify-store-conversions-checklist','Is Your Shopify Store Set Up for Conversions?'],
-    ['minimalist-logo-brand-impact','How a Minimalist Logo Impacts Your Brand'],
-    ['instagram-feed-design-mistakes','3 Common Instagram Feed Design Mistakes'],
-    ['seo-titles-that-get-clicked','How to Write SEO Titles That Get Clicked'],
-    ['what-is-aeo','What Is AEO?'],
-    ['geo-ai-search-guide','GEO Guide 2026'],
-    ['shopify-speed-guide','Shopify Store Speed Guide'],
-    ['logo-design-checklist','Logo Design Checklist'],
-    ['instagram-carousel-size-guide','Instagram Carousel Size Guide'],
-    ['hire-seo-writer-checklist','Hire a Freelance SEO Writer Checklist'],
-    ['google-ads-audit-checklist','Google Ads Audit Checklist'],
-    ['followers-to-customers','Followers Into Customers'],
-    ['email-subject-lines','Email Subject Lines'],
-    ['inbound-marketing-101','Inbound Marketing 101'],
-    ['revenue-operations','Revenue Operations'],
-    ['ai-studios-review','How to Make Free AI Videos']
+    ['understanding-tone-of-voice','Understanding Tone of Voice in Content','writing'],
+    ['shopify-store-conversions-checklist','Is Your Shopify Store Set Up for Conversions?','stores'],
+    ['minimalist-logo-brand-impact','How a Minimalist Logo Impacts Your Brand','design'],
+    ['instagram-feed-design-mistakes','3 Common Instagram Feed Design Mistakes','design'],
+    ['seo-titles-that-get-clicked','How to Write SEO Titles That Get Clicked','writing'],
+    ['what-is-aeo','What Is AEO?','writing'],
+    ['geo-ai-search-guide','GEO Guide 2026','writing'],
+    ['shopify-speed-guide','Shopify Store Speed Guide','stores'],
+    ['logo-design-checklist','Logo Design Checklist','design'],
+    ['instagram-carousel-size-guide','Instagram Carousel Size Guide','design'],
+    ['hire-seo-writer-checklist','Hire a Freelance SEO Writer Checklist','writing'],
+    ['google-ads-audit-checklist','Google Ads Audit Checklist','marketing'],
+    ['followers-to-customers','Followers Into Customers','marketing'],
+    ['email-subject-lines','Email Subject Lines','writing'],
+    ['inbound-marketing-101','Inbound Marketing 101','marketing'],
+    ['revenue-operations','Revenue Operations','marketing'],
+    ['ai-studios-review','How to Make Free AI Videos','marketing']
   ];
   const idx = posts.findIndex(p => p[0] === m[1]);
   if (idx < 0) return;
-  const related = [1,2,3].map(i => posts[(idx+i) % posts.length]);
+  const sameCat = posts.filter((p,i) => i !== idx && p[2] === posts[idx][2]);
+  const others = posts.filter((p,i) => i !== idx && p[2] !== posts[idx][2]);
+  const related = sameCat.concat(others).slice(0,3);
   const url = encodeURIComponent(location.href);
   const title = encodeURIComponent(document.title.replace(/ — ShawDrafts$/,''));
   const box = document.createElement('div');

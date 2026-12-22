@@ -91,12 +91,12 @@
 <div class="work-card" data-cat="Tech & Data" data-name="basic automation scripts"><span class="tag">Tech & Data</span><h3>Basic Automation Scripts</h3><p>Small tools that save hours on repetitive tasks.</p><a href="https://wa.me/923284411298?text=Hi%20ShawDrafts%21%20I%20am%20interested%20in%3A%20Basic%20Automation%20Scripts.%20Please%20share%20next%20steps." target="_blank" rel="noopener">Ask about this &rarr;</a></div>
 <div class="work-card" data-cat="Tech & Data" data-name="pdf & text extraction"><span class="tag">Tech & Data</span><h3>PDF & Text Extraction</h3><p>Structured data pulled out of PDFs and documents.</p><a href="https://wa.me/923284411298?text=Hi%20ShawDrafts%21%20I%20am%20interested%20in%3A%20PDF%20%26%20Text%20Extraction.%20Please%20share%20next%20steps." target="_blank" rel="noopener">Ask about this &rarr;</a></div>
 </div>
-<h2 class="section-title" style="margin-top:3.5rem">Popular Bundles</h2>
+<div id="svc-bundles"><h2 class="section-title" style="margin-top:3.5rem">Popular Bundles</h2>
 <div class="work-grid">
 <div class="work-card"><div class="tag">Bundle</div><h3>Startup Kit</h3><p>Logo + brand kit + 3 social templates. Launch looking established from day one.</p><a href="https://wa.me/923284411298?text=Hi%20ShawDrafts%21%20I%20am%20interested%20in%3A%20Startup%20Kit%20bundle.%20Please%20share%20next%20steps." target="_blank" rel="noopener">Ask about this &rarr;</a></div>
 <div class="work-card"><div class="tag">Bundle</div><h3>Store Launch</h3><p>Shopify setup + product listings + store SEO basics. Open ready to sell.</p><a href="https://wa.me/923284411298?text=Hi%20ShawDrafts%21%20I%20am%20interested%20in%3A%20Store%20Launch%20bundle.%20Please%20share%20next%20steps." target="_blank" rel="noopener">Ask about this &rarr;</a></div>
 <div class="work-card"><div class="tag">Bundle</div><h3>Content Engine</h3><p>SEO blog + captions + content calendar. A month of marketing, planned and written.</p><a href="https://wa.me/923284411298?text=Hi%20ShawDrafts%21%20I%20am%20interested%20in%3A%20Content%20Engine%20bundle.%20Please%20share%20next%20steps." target="_blank" rel="noopener">Ask about this &rarr;</a></div>
-</div>
+</div></div>
 <div class="info-card" style="margin-top:2rem;border:2px solid #E85D3F"><h3>Honest Limits</h3><p style="color:var(--dim)"> no video editing, no custom app development, and no guaranteed rankings or sales — anyone promising those is guessing with your money. What you get is certified skill, clear scope and careful work.</p>
 <h2 class="section-title" style="margin-top:3.5rem">Transparent Starter Pricing</h2>
 <div class="info-card"><p><b>Writing, design &amp; logo packages:</b> from $10 on Fiverr, exact price shown before you order.</p>
@@ -116,6 +116,7 @@ var cards=[].slice.call(document.querySelectorAll("#svc-grid .work-card")),filte
 function render(){var n=0;cards.forEach(function(c){var ok=(filter==="All"||c.dataset.cat===filter)&&(c.dataset.name+" "+c.textContent.toLowerCase()).indexOf(q)>-1;c.style.display=ok?"":"none";if(ok)n++;});
 document.getElementById("svc-count").textContent=n+(n===1?" service shown":" services shown");
 var nm=document.getElementById("svc-nomatch");if(!nm){nm=document.createElement("p");nm.id="svc-nomatch";nm.style.cssText="color:var(--dim);margin:1rem 0";document.getElementById("svc-count").after(nm);}
+var bd=document.getElementById("svc-bundles");if(bd)bd.style.display=(filter==="All"&&q==="")?"":"none";
 nm.textContent=n===0?"No matches found. Try a different term — or message ShawDrafts and ask.":"";}
 document.querySelectorAll("#svc-filters button").forEach(function(b){b.onclick=function(){filter=b.dataset.filter;document.querySelectorAll("#svc-filters button").forEach(function(x){x.classList.toggle("sd-on",x===b);});render();};});
 var firstBtn=document.querySelector("#svc-filters button");if(firstBtn)firstBtn.classList.add("sd-on");

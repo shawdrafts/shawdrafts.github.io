@@ -85,7 +85,7 @@ nav a:hover { color: var(--cyan); text-decoration: none; }
   transition: transform .25s, border-color .25s;
 }
 .post-card:hover { transform: translateY(-5px); border-color: var(--cyan); }
-.post-card img { width: 100%; height: 190px; object-fit: cover; object-position: center; display: block; }
+.post-card img { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; object-position: center; display: block; }
 .post-card-body { padding: 1.5rem; }
 .post-card .date { color: var(--dim); font-size: .85rem; margin-bottom: .5rem; }
 .post-card h3 { font-size: 1.25rem; margin-bottom: .6rem; line-height: 1.35; }

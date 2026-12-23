@@ -203,6 +203,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const m = location.pathname.match(/^\/posts\/([^/]+)\//);
   if (!m) return;
   const posts = [
+    ['psychology-of-color-brand-logos','The Psychology of Color in Brand Logos','design'],
     ['understanding-tone-of-voice','Understanding Tone of Voice in Content','writing'],
     ['shopify-store-conversions-checklist','Is Your Shopify Store Set Up for Conversions?','stores'],
     ['minimalist-logo-brand-impact','How a Minimalist Logo Impacts Your Brand','design'],

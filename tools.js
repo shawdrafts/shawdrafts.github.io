@@ -11,7 +11,7 @@ function seoCheck(){
  if(/how|why|best|guide|checklist|free|tips/i.test(t)){score+=10}else{tips.push('Try a power word: How, Best, Guide, Checklist, Free.')}
  if(m.length>=120&&m.length<=160){score+=35}else{tips.push('Meta description: aim for 120-160 characters (now '+m.length+').')}
  if(/order|get|start|learn|discover|message/i.test(m)){score+=10}else{tips.push('End the meta description with an action: Get, Start, Learn, Message.')}
- out.innerHTML='<strong>Score: '+score+'/100</strong>'+(tips.length?'<br>'+tips.join('<br>'):'<br>Excellent — this title and meta are ready to publish.');
+ if(!t&&!m){out.innerHTML='<strong>Type a title and meta description above — your score will appear here.</strong>';prev.innerHTML='<div style="color:#545454">Your Google preview will appear here.</div>';return}out.innerHTML='<strong>Score: '+score+'/100</strong>'+(tips.length?'<br>'+tips.join('<br>'):'<br>Excellent — this title and meta are ready to publish.');
  prev.innerHTML='<div style="color:#1a0dab;font-size:1.15rem">'+(t||'Your title preview').slice(0,60)+'</div><div style="color:#006621;font-size:.9rem">shawdrafts.github.io</div><div style="color:#545454">'+(m||'Your meta description preview will appear here.').slice(0,160)+'</div>';
  var share=$('seo-share');if(share){share.href='https://wa.me/923284411298?text='+encodeURIComponent('Hi ShawDrafts! I used your SEO checker and scored '+score+'/100. Title: "'+t+'". Can you improve it?')}
 }
@@ -19,7 +19,7 @@ if(title){title.addEventListener('input',seoCheck);meta.addEventListener('input'
  var q=new URLSearchParams(location.search);if(q.get('t'))title.value=q.get('t');if(q.get('m'))meta.value=q.get('m');seoCheck();
  $('seo-copylink').onclick=function(){copyText(location.origin+location.pathname+'?t='+encodeURIComponent(title.value)+'&m='+encodeURIComponent(meta.value),this)};}
 // 2 Colour palette
-function hsl(h,s,l){return 'hsl('+((h%360+360)%360)+','+s+'%,'+l+'%)'}
+function hsl(h,s,l){h=((h%360)+360)%360;s/=100;l/=100;var c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2,r=0,g=0,b=0;if(h<60){r=c;g=x}else if(h<120){r=x;g=c}else if(h<180){g=c;b=x}else if(h<240){g=x;b=c}else if(h<300){r=x;b=c}else{r=c;b=x}function t(v){return ('0'+Math.round((v+m)*255).toString(16)).slice(-2)}return '#'+t(r)+t(g)+t(b)}
 function palette(){
  var base=Math.floor(Math.random()*360),box=$('palette');if(!box)return;box.innerHTML='';
  [[base,70,45],[base+40,75,55],[base+180,65,45],[base+220,60,60],[base,30,92]].forEach(function(c){

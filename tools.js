@@ -24,7 +24,7 @@ function palette(){
  var base=Math.floor(Math.random()*360),box=$('palette');if(!box)return;box.innerHTML='';
  [[base,70,45],[base+40,75,55],[base+180,65,45],[base+220,60,60],[base,30,92]].forEach(function(c){
   var col=hsl(c[0],c[1],c[2]),d=document.createElement('button');d.type='button';d.className='swatch';d.style.background=col;
-  d.innerHTML='<span>'+col+'</span>';d.title='Copy colour';d.onclick=function(){copyText(col,d)};box.appendChild(d);});
+  if(c[2]>70){d.style.color='#1a1a2e';d.style.textShadow='none'}d.innerHTML='<span>'+col+'</span>';d.title='Copy colour';d.onclick=function(){copyText(col,d)};box.appendChild(d);});
 }
 if($('palette-btn')){$('palette-btn').onclick=palette;palette()}
 // 3 Caption + hashtags

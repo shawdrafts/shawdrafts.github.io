@@ -202,7 +202,19 @@ document.addEventListener('DOMContentLoaded', () => {
 document.addEventListener('DOMContentLoaded', () => {
   const m = location.pathname.match(/^\/posts\/([^/]+)\//);
   if (!m) return;
+  // Author byline + read time (2026-12-25 audit/Gemini)
+  const main=document.querySelector('main.post')||document.querySelector('main');
+  const h1=main&&main.querySelector('h1');
+  if(h1&&!document.getElementById('sd-byline')){
+    const words=(main.innerText||'').trim().split(/\s+/).length;
+    const mins=Math.max(1,Math.round(words/200));
+    const by=document.createElement('p'); by.id='sd-byline';
+    by.style.cssText='color:var(--dim);font-size:.92rem;margin:.2rem 0 1.2rem';
+    by.textContent='By Syed Haider Ali Shah Bukhari · '+mins+' min read';
+    h1.insertAdjacentElement('afterend',by);
+  }
   const posts = [
+    ['wordpress-content-structure','Structuring WordPress Content for Better Engagement','writing'],
     ['seo-driven-copywriting','SEO-Driven Copywriting: Write for Users and Algorithms','writing'],
     ['psychology-of-color-brand-logos','The Psychology of Color in Brand Logos','design'],
     ['understanding-tone-of-voice','Understanding Tone of Voice in Content','writing'],

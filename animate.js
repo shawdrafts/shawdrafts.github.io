@@ -214,6 +214,7 @@ document.addEventListener('DOMContentLoaded', () => {
     h1.insertAdjacentElement('afterend',by);
   }
   const posts = [
+    ['designers-vs-ai','Designers vs AI: How to Use AI as an Assistant, Not a Replacement','design'],
     ['wordpress-content-structure','Structuring WordPress Content for Better Engagement','writing'],
     ['seo-driven-copywriting','SEO-Driven Copywriting: Write for Users and Algorithms','writing'],
     ['psychology-of-color-brand-logos','The Psychology of Color in Brand Logos','design'],

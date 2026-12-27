@@ -113,7 +113,7 @@
 <script>
 document.getElementById("menu-toggle").onclick=function(){document.querySelector("nav").classList.toggle("open")};
 var cards=[].slice.call(document.querySelectorAll("#svc-grid .work-card")),filter="All",q="";
-function render(){var n=0;cards.forEach(function(c){var ok=(filter==="All"||c.dataset.cat===filter)&&(c.dataset.name+" "+c.textContent.toLowerCase()).indexOf(q)>-1;c.style.display=ok?"":"none";if(ok)n++;});
+function render(){var n=0;cards.forEach(function(c){var hay=(c.dataset.name+" "+c.dataset.cat+" "+(c.querySelector("h3")?c.querySelector("h3").textContent:"")+" "+(c.querySelector("p")?c.querySelector("p").textContent:"")).toLowerCase();var ok=(filter==="All"||c.dataset.cat===filter)&&hay.indexOf(q)>-1;c.style.display=ok?"":"none";if(ok)n++;});
 document.getElementById("svc-count").textContent=n+(n===1?" service shown":" services shown");
 var nm=document.getElementById("svc-nomatch");if(!nm){nm=document.createElement("p");nm.id="svc-nomatch";nm.style.cssText="color:var(--dim);margin:1rem 0";document.getElementById("svc-count").after(nm);}
 var bd=document.getElementById("svc-bundles");if(bd)bd.style.display=(filter==="All"&&q==="")?"":"none";

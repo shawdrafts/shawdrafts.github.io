@@ -526,3 +526,7 @@ nav a.nav-cta::after{display:none}
 .hero h1,.hero p,.hero .btn{animation:none;opacity:1}
 .platforms{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1.2rem}
 #svc-filters button.sd-on,.filter-btn.sd-on{background:#0E9F6E!important;color:#fff!important;border-color:#0E9F6E!important;font-weight:800}
+
+.work-shot{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:12px;margin-bottom:1rem;display:block;border:1px solid var(--border)}
+.sample-img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+.sample-img.square{aspect-ratio:1/1;object-fit:contain;background:#111}

@@ -214,6 +214,7 @@ document.addEventListener('DOMContentLoaded', () => {
     h1.insertAdjacentElement('afterend',by);
   }
   const posts = [
+    ['canva-brand-kits-visual-consistency','Canva Brand Kits: Visual Consistency Without a Designer','design'],
     ['about-us-page-losing-leads',"Why Your 'About Us' Page Is Losing You Leads",'writing'],
     ['designers-vs-ai','Designers vs AI: How to Use AI as an Assistant, Not a Replacement','design'],
     ['wordpress-content-structure','Structuring WordPress Content for Better Engagement','writing'],

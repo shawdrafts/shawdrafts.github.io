@@ -530,3 +530,6 @@ nav a.nav-cta::after{display:none}
 .work-shot{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:12px;margin-bottom:1rem;display:block;border:1px solid var(--border)}
 .sample-img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
 .sample-img.square{aspect-ratio:1/1;object-fit:contain;background:#111}
+
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem;margin-bottom:1rem}
+.contact-card{display:block;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.4rem;box-shadow:0 12px 32px rgba(20,23,31,.06)}

@@ -533,3 +533,7 @@ nav a.nav-cta::after{display:none}
 
 .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem;margin-bottom:1rem}
 .contact-card{display:block;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.4rem;box-shadow:0 12px 32px rgba(20,23,31,.06)}
+
+.pillars-grid{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.pillars-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.pillars-grid{grid-template-columns:1fr}}

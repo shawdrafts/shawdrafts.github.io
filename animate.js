@@ -214,6 +214,7 @@ document.addEventListener('DOMContentLoaded', () => {
     h1.insertAdjacentElement('afterend',by);
   }
   const posts = [
+    ['copywriting-vs-content-writing','Copywriting vs Content Writing: Which One Does Your Store Need?','writing'],
     ['instagram-feed-audit-brand-consistency','How to Audit Your Own Instagram Feed for Brand Consistency','design'],
     ['canva-brand-kits-visual-consistency','Canva Brand Kits: Visual Consistency Without a Designer','design'],
     ['about-us-page-losing-leads',"Why Your 'About Us' Page Is Losing You Leads",'writing'],

@@ -214,6 +214,7 @@ document.addEventListener('DOMContentLoaded', () => {
     h1.insertAdjacentElement('afterend',by);
   }
   const posts = [
+    ['shopify-product-descriptions-not-ranking','Why Your Shopify Product Descriptions Aren't Ranking','writing'],
     ['seo-vs-paid-search-shopify','SEO vs Paid Search: Why Your Shopify Store Needs Both','marketing'],
     ['copywriting-vs-content-writing','Copywriting vs Content Writing: Which One Does Your Store Need?','writing'],
     ['instagram-feed-audit-brand-consistency','How to Audit Your Own Instagram Feed for Brand Consistency','design'],
@@ -267,3 +268,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const b = document.getElementById('sd-quote-btn'); if (b) b.remove();
   }
 });
+
+// Footer year: keep copyright current automatically (2027-01-01 audit: footer still said 2026)
+document.querySelectorAll('footer').forEach(function(f){f.innerHTML=f.innerHTML.replace(/©\s*20\d\d(?!\s*[–-])/g,'© 2026–'+new Date().getFullYear());});

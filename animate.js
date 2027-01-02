@@ -214,7 +214,8 @@ document.addEventListener('DOMContentLoaded', () => {
     h1.insertAdjacentElement('afterend',by);
   }
   const posts = [
-    ['shopify-product-descriptions-not-ranking','Why Your Shopify Product Descriptions Aren't Ranking','writing'],
+    ['choose-colour-palette-for-your-brand','How to Choose a Colour Palette for Your Brand','design'],
+    ['shopify-product-descriptions-not-ranking',"Why Your Shopify Product Descriptions Aren't Ranking",'writing'],
     ['seo-vs-paid-search-shopify','SEO vs Paid Search: Why Your Shopify Store Needs Both','marketing'],
     ['copywriting-vs-content-writing','Copywriting vs Content Writing: Which One Does Your Store Need?','writing'],
     ['instagram-feed-audit-brand-consistency','How to Audit Your Own Instagram Feed for Brand Consistency','design'],
@@ -271,3 +272,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Footer year: keep copyright current automatically (2027-01-01 audit: footer still said 2026)
 document.querySelectorAll('footer').forEach(function(f){f.innerHTML=f.innerHTML.replace(/©\s*20\d\d(?!\s*[–-])/g,'© 2026–'+new Date().getFullYear());});
+
+// Table of Contents on long posts (Gemini 2027-01-01 #1 gap): auto-built from H2s, anchor ids added
+(function(){
+  if(!/^\/posts\/[a-z0-9-]+\/?$/.test(location.pathname)) return;
+  var main=document.querySelector('main'); if(!main) return;
+  var h2s=[].slice.call(main.querySelectorAll('h2')).filter(function(h){return !/frequently asked/i.test(h.textContent);});
+  if(h2s.length<4) return;
+  var box=document.createElement('nav'); box.className='sd-toc'; box.setAttribute('aria-label','Table of contents');
+  box.style.cssText='border:1px solid var(--border,#333);border-radius:12px;padding:1rem 1.25rem;margin:1.5rem 0';
+  var html='<strong>In this guide</strong><ol style="margin:.5rem 0 0;padding-left:1.2rem">';
+  h2s.forEach(function(h,i){
+    if(!h.id) h.id='section-'+(i+1);
+    html+='<li style="margin:.25rem 0"><a href="#'+h.id+'">'+h.textContent+'</a></li>';
+  });
+  box.innerHTML=html+'</ol>';
+  var anchor=main.querySelector('.answer-box')||main.querySelector('picture');
+  if(anchor) anchor.insertAdjacentElement('afterend',box);
+})();
